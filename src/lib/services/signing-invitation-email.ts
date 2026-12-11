@@ -33,7 +33,7 @@ export function buildDeadlineLine(
   expiresAt: number | null | undefined,
 ): string | null {
   return typeof expiresAt === "number"
-    ? `This request expires on ${formatDeadline(expiresAt)}.`
+    ? `Este pedido expira em ${formatDeadline(expiresAt)}.`
     : null;
 }
 
@@ -43,16 +43,16 @@ export function describeRequestedAction(
 ) {
   return role === "approver"
     ? {
-        accountLine: "approve",
-        linkText: "Review and approve or reject the document",
-        noun: "approval",
-        verb: "approve",
+        accountLine: "aprovar",
+        linkText: "Revisar e aprovar ou rejeitar o documento",
+        noun: "aprovação",
+        verb: "aprovar",
       }
     : {
-        accountLine: "sign",
-        linkText: "Review and sign the document",
-        noun: "signature",
-        verb: "sign",
+        accountLine: "assinar",
+        linkText: "Revisar e assinar o documento",
+        noun: "assinatura",
+        verb: "assinar",
       };
 }
 
@@ -66,8 +66,8 @@ export function buildAccountLine(
   part11 = false,
 ): string {
   return part11
-    ? `You will be asked for the email address and password of your own ${productName} account to ${accountLine}.`
-    : `You do not need a ${productName} account to ${accountLine}.`;
+    ? `Serão pedidos o e-mail e a senha da sua própria conta no ${productName} para ${accountLine}.`
+    : `Você não precisa de conta no ${productName} para ${accountLine}.`;
 }
 
 /**
@@ -79,7 +79,7 @@ export function subjectForSigner(
   signerName: string,
   sharedAddress = false,
 ): string {
-  return sharedAddress ? `For ${signerName}: ${subject}` : subject;
+  return sharedAddress ? `Para ${signerName}: ${subject}` : subject;
 }
 
 /** Tells people who share an address which link is whose, or nothing. */
@@ -88,7 +88,7 @@ export function buildSharedAddressLine(
   sharedAddress = false,
 ): string | null {
   return sharedAddress
-    ? `This link is for ${signerName} only. Anyone else who shares this email address gets their own link.`
+    ? `Este link é só para ${signerName}. Quem mais usa este e-mail recebe o próprio link.`
     : null;
 }
 
@@ -98,7 +98,7 @@ export function buildSigningInvitationEmail(
   const { productName } = input.branding;
   const action = describeRequestedAction(input.role);
   const subject = subjectForSigner(
-    `${input.senderName} requested your ${action.noun} on "${input.envelopeTitle}"`,
+    `${input.senderName} pediu sua ${action.noun} em "${input.envelopeTitle}"`,
     input.signerName,
     input.sharedAddress,
   );
@@ -113,26 +113,26 @@ export function buildSigningInvitationEmail(
     input.part11,
   );
   const textBody = [
-    `Hi ${input.signerName},`,
+    `Olá, ${input.signerName},`,
     "",
-    `${input.senderName} sent you "${input.envelopeTitle}" through ${productName}.`,
+    `${input.senderName} enviou "${input.envelopeTitle}" para você pelo ${productName}.`,
     "",
-    `${action.linkText} here:`,
+    `${action.linkText} aqui:`,
     input.signingUrl,
     ...(sharedAddressLine ? ["", sharedAddressLine] : []),
     ...(deadlineLine ? ["", deadlineLine] : []),
     "",
     accountLine,
-    "If you receive a newer invitation or reminder link, use the newest one.",
+    "Se você receber um convite ou lembrete mais novo, use o link mais recente.",
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.signerName)},</p>`,
-    `<p>${escapeHtml(input.senderName)} sent you &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; through ${escapeHtml(productName)}.</p>`,
+    `<p>Olá, ${escapeHtml(input.signerName)},</p>`,
+    `<p>${escapeHtml(input.senderName)} enviou &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; para você pelo ${escapeHtml(productName)}.</p>`,
     `<p><a href="${escapeHtml(input.signingUrl)}">${escapeHtml(action.linkText)}</a></p>`,
     sharedAddressLine ? `<p>${escapeHtml(sharedAddressLine)}</p>` : "",
     deadlineLine ? `<p>${escapeHtml(deadlineLine)}</p>` : "",
     `<p>${escapeHtml(accountLine)}</p>`,
-    "<p>If you receive a newer invitation or reminder link, use the newest one.</p>",
+    "<p>Se você receber um convite ou lembrete mais novo, use o link mais recente.</p>",
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {

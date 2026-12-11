@@ -27,7 +27,7 @@ test("the manifestation gives the name, the UTC time and the meaning", () => {
       signatureMeaning: "approval",
       signedAt: Date.UTC(2026, 10, 13, 9, 5, 7) / 1000,
     }),
-    "Signed by Ada Lovelace | 2026-11-13 09:05:07 UTC | Meaning: Approval",
+    "Assinado por Ada Lovelace | 2026-11-13 09:05:07 UTC | Significado: Aprovação",
   );
 });
 
@@ -63,27 +63,27 @@ test("a send is refused for each missing Part 11 condition, in order", () => {
 
   assert.match(
     describePart11SignerProblem(signer, undefined) ?? "",
-    /needs an account/,
+    /precisa de uma conta/,
   );
   assert.match(
     describePart11SignerProblem(signer, { ...ready, emailVerified: false }) ??
       "",
-    /not confirmed their email/,
+    /ainda não confirmou o endereço de e-mail/,
   );
   assert.match(
     describePart11SignerProblem(signer, {
       ...ready,
       identityVerifiedAt: null,
     }) ?? "",
-    /confirm Ada's identity/,
+    /confirmar a identidade de Ada/,
   );
   assert.match(
     describePart11SignerProblem(signer, { ...ready, signingLockedAt: 5 }) ?? "",
-    /locked for signing/,
+    /bloqueada para assinatura/,
   );
   assert.match(
     describePart11SignerProblem(signer, ready) ?? "",
-    /Choose what Ada's signature means/,
+    /Escolha o que a assinatura de Ada significa/,
   );
   assert.equal(
     describePart11SignerProblem(
@@ -113,7 +113,7 @@ test("a Part 11 send is refused in a name other than the confirmed person's", ()
       { ...signer, name: "Dr Victim Name" },
       account,
     ) ?? "",
-    /confirmed as Alice B\. Holder/,
+    /confirmada como Alice B\. Holder/,
   );
   // The same person written another way still goes.
   assert.equal(
@@ -258,7 +258,7 @@ test("checkSigningCredentials distinguishes a previous-name invitation from an u
   });
   assert.match(
     describeSigningCredentialFailure(unconfirmedResult),
-    /an administrator has to confirm your identity/,
+    /um administrador precisa confirmar sua identidade/,
   );
 
   // 2. Once an admin confirms Casey Rivera, an invitation sent under the old
@@ -307,13 +307,13 @@ test("checkSigningCredentials distinguishes a previous-name invitation from an u
 
   assert.match(
     mismatchMessage,
-    /different name than your account's confirmed name/,
+    /nome diferente do nome confirmado da sua conta/,
   );
-  assert.match(mismatchMessage, /void this envelope with a reason/);
-  assert.match(mismatchMessage, /send a new one in your confirmed name/);
+  assert.match(mismatchMessage, /anular este envelope com um motivo/);
+  assert.match(mismatchMessage, /enviar um novo no seu nome confirmado/);
   assert.doesNotMatch(
     mismatchMessage,
-    /an administrator has to confirm your identity/,
+    /um administrador precisa confirmar sua identidade/,
   );
   // Does not disclose the confirmed name on an unauthenticated check.
   assert.doesNotMatch(mismatchMessage, /Casey Rivera/);
@@ -410,15 +410,15 @@ test("checkSigningCredentials distinguishes a previous-name invitation from an u
 test("describeSigningCredentialFailure covers locked and wrong-credential messages", () => {
   assert.match(
     describeSigningCredentialFailure({ attemptsLeft: 0, locked: true }),
-    /locked for signing after 5 wrong passwords/,
+    /bloqueada para assinatura após 5 senhas erradas/,
   );
   assert.match(
     describeSigningCredentialFailure({ attemptsLeft: 1, locked: false }),
-    /1 try is left/,
+    /1 tentativa resta/,
   );
   assert.match(
     describeSigningCredentialFailure({ attemptsLeft: 3, locked: false }),
-    /3 tries are left/,
+    /3 tentativas restam/,
   );
 });
 
@@ -426,11 +426,11 @@ test("a template saved before Part 11 mode can't go out with approvers or a shar
   assert.match(
     describePart11TemplateProblem([{ kind: "approver" }, { kind: "signer" }]) ??
       "",
-    /no approvers/,
+    /não tem aprovadores/,
   );
   assert.match(
     describePart11TemplateProblem([{ step: 1 }, { step: 1 }]) ?? "",
-    /one signer after another/,
+    /um signatário depois do outro/,
   );
   assert.equal(describePart11TemplateProblem([{ step: 1 }, { step: 2 }]), null);
   assert.equal(describePart11TemplateProblem([{}, {}]), null);

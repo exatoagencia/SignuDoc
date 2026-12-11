@@ -35,7 +35,7 @@ function signatureField(signerId = role.id) {
 test("a template with no signature field cannot be sent", () => {
   assert.match(
     describeUnsendableTemplate([role], []) ?? "",
-    /Add signers and place fields/,
+    /Adicione signatários e posicione os campos/,
   );
   assert.match(
     describeUnsendableTemplate(
@@ -48,7 +48,7 @@ test("a template with no signature field cannot be sent", () => {
         },
       ],
     ) ?? "",
-    /Signature field/,
+    /campo de Assinatura/,
   );
   assert.equal(describeUnsendableTemplate([role], [signatureField()]), null);
 });
@@ -67,7 +67,7 @@ test("a dropdown with fewer than two choices cannot be sent", () => {
         },
       ],
     ) ?? "",
-    /dropdown/,
+    /lista suspensa/,
   );
 });
 
@@ -84,14 +84,14 @@ test("approver roles need no Signature field, but someone has to sign", () => {
   );
   assert.match(
     describeUnsendableTemplate([approver], [signatureField(approver.id)]) ?? "",
-    /Add at least one signer/,
+    /Adicione pelo menos um signatário/,
   );
   assert.match(
     describeUnsendableTemplate(
       [role, approver],
       [signatureField(), signatureField(approver.id)],
     ) ?? "",
-    /approvers have no fields/,
+    /aprovadores não têm campos/,
   );
 });
 
@@ -204,7 +204,7 @@ test("describeTemplateDropdownProblem flags unreadable dropdowns and allows read
 
   assert.match(
     narrowProblem ?? "",
-    /A dropdown for Signer on page 1 is too small to show its choices at a readable size/,
+    /Uma lista suspensa de Signer na página 1 é pequena demais para mostrar as opções em tamanho legível/,
   );
 
   // Wider dropdown control with the same choices passes cleanly.
@@ -271,7 +271,7 @@ test("describeTemplateDropdownProblem uses displayed page geometry for rotated P
       { filename: "rotated.pdf", key },
       storage,
     )) ?? "",
-    /too small to show its choices at a readable size/,
+    /pequena demais para mostrar as opções em tamanho legível/,
   );
 
   assert.equal(
@@ -323,7 +323,7 @@ test("getTemplateForBulkSend rejects unreadable dropdowns while getUseTemplateDa
     (error: unknown) =>
       error instanceof TemplateError &&
       error.statusCode === 400 &&
-      /dropdown for Signer on page 1 is too small/.test(error.message),
+      /lista suspensa de Signer na página 1 é pequena demais/.test(error.message),
   );
 
   // Use template creates an editable draft, so it must still load.

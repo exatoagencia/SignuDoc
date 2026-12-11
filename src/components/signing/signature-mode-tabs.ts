@@ -57,13 +57,13 @@ export function SignatureModeTabs({
   const panels: Panel[] = [
     {
       className: "min-w-0 space-y-4",
-      label: "Type",
+      label: "Digitar",
       node: typedPanel,
       value: "typed",
     },
     {
       className: "well min-w-0 p-3",
-      label: "Draw",
+      label: "Desenhar",
       node: drawnPanel,
       value: "drawn",
     },
@@ -72,7 +72,7 @@ export function SignatureModeTabs({
   if (uploadedPanel !== undefined) {
     panels.push({
       className: "well min-w-0 space-y-3 p-3",
-      label: "Upload",
+      label: "Enviar",
       node: uploadedPanel,
       value: "uploaded",
     });
@@ -81,7 +81,7 @@ export function SignatureModeTabs({
   if (savedPanel !== undefined) {
     panels.push({
       className: "well min-w-0 space-y-3 p-3",
-      label: "Saved",
+      label: "Salvas",
       node: savedPanel,
       value: "saved",
     });

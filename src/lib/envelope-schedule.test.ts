@@ -29,22 +29,22 @@ test("buildExpiryNotice tells embedded senders to request a fresh signing link i
     assert.equal(embeddedNotice.template, "expiry_notice");
     assert.equal(
       embeddedNotice.subject,
-      '"Portal agreement" expired before everyone signed',
+      '"Portal agreement" expirou antes de todos assinarem',
     );
     assert.equal(embeddedNotice.to, "sender@example.test");
     assert.doesNotMatch(
       embeddedNotice.textBody,
-      /The signing link that was already sent will work again\./,
+      /O link de assinatura já enviado volta a funcionar\./,
     );
     assert.match(
       embeddedNotice.textBody,
-      /open the envelope and set a new deadline/,
+      /abra o envelope e defina um novo prazo/,
     );
     assert.match(
       embeddedNotice.textBody,
-      /Previous embedded signing links stay expired/,
+      /links de assinatura incorporada anteriores continuam expirados/,
     );
-    assert.match(embeddedNotice.textBody, /request a fresh signing link/);
+    assert.match(embeddedNotice.textBody, /precisará pedir um novo link/);
     assert.match(
       embeddedNotice.textBody,
       /https:\/\/sign\.example\.test\/envelopes\/env-embedded$/,
@@ -63,7 +63,7 @@ test("buildExpiryNotice tells embedded senders to request a fresh signing link i
     assert.equal(emailNotice.template, "expiry_notice");
     assert.match(
       emailNotice.textBody,
-      /The signing link that was already sent will work again\./,
+      /O link de assinatura já enviado volta a funcionar\./,
     );
     assert.match(
       emailNotice.textBody,
@@ -206,12 +206,12 @@ test("runEnvelopeSchedule selects delivery and sends delivery-accurate expiry no
     assert.ok(emailedMail);
     assert.doesNotMatch(
       embeddedMail.textBody,
-      /The signing link that was already sent will work again\./,
+      /O link de assinatura já enviado volta a funcionar\./,
     );
-    assert.match(embeddedMail.textBody, /request a fresh signing link/);
+    assert.match(embeddedMail.textBody, /precisará pedir um novo link/);
     assert.match(
       emailedMail.textBody,
-      /The signing link that was already sent will work again\./,
+      /O link de assinatura já enviado volta a funcionar\./,
     );
   } finally {
     if (previousAppUrl === undefined) {

@@ -16,8 +16,8 @@ test("Back from Place fields keeps a field placed just before it", async ({
   const pdfPath = await writeSamplePdf(testInfo.outputPath("back.pdf"));
 
   await page.goto("/envelopes/new");
-  await page.getByLabel("Envelope title").fill("Placed then back");
-  await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+  await page.getByLabel("Título do envelope").fill("Placed then back");
+  await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
   await page.getByRole("button", { name: "Next ->" }).click();
   await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
@@ -26,7 +26,7 @@ test("Back from Place fields keeps a field placed just before it", async ({
 
   await page.getByLabel("Signer 1 name").fill("Bailey Back");
   await page.getByLabel("Signer 1 email").fill("bailey.back@example.com");
-  await page.getByRole("button", { name: "Next →" }).click();
+  await page.getByRole("button", { name: "Próximo →" }).click();
   await expect(page).toHaveURL(/\/prepare$/);
   await expect(
     page.getByRole("img", { name: "Rendered PDF page 1" }),

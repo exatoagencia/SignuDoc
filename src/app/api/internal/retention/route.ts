@@ -28,7 +28,7 @@ async function handle(request: Request) {
       );
     }
 
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
   try {
@@ -53,7 +53,7 @@ async function handle(request: Request) {
     logRouteError(error, {
       category: "retention_job_failure",
       ipAddress: getClientIpAddress(request.headers),
-      message: "The cleanup job failed.",
+      message: "A rotina de limpeza falhou.",
       path: getRequestPathname(request),
     });
 

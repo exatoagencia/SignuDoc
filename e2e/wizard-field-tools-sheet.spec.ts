@@ -14,14 +14,14 @@ test("on a short phone the Field tools sheet keeps Done in view, and Escape clos
   const pdfPath = await writeSamplePdf(testInfo.outputPath("tools.pdf"));
 
   await page.goto("/envelopes/new");
-  await page.getByLabel("Envelope title").fill("Field tools on a phone");
-  await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+  await page.getByLabel("Título do envelope").fill("Field tools on a phone");
+  await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
   await page.getByRole("button", { name: "Next ->" }).click();
   await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
   await page.getByLabel("Signer 1 name").fill("Robin Phone");
   await page.getByLabel("Signer 1 email").fill("robin.phone@example.com");
-  await page.getByRole("button", { name: "Next →" }).click();
+  await page.getByRole("button", { name: "Próximo →" }).click();
   await expect(page).toHaveURL(/\/prepare$/);
   await expect(
     page.getByRole("img", { name: "Rendered PDF page 1" }),
@@ -30,8 +30,8 @@ test("on a short phone the Field tools sheet keeps Done in view, and Escape clos
   // A short, narrow phone screen, as in the report.
   await page.setViewportSize({ height: 500, width: 390 });
 
-  const openTools = page.getByRole("button", { name: "Open field tools" });
-  const sheet = page.getByRole("dialog", { name: "Field tools" });
+  const openTools = page.getByRole("button", { name: "Abrir ferramentas de campo" });
+  const sheet = page.getByRole("dialog", { name: "Ferramentas de campo" });
   const done = sheet.getByRole("button", { exact: true, name: "Done" });
 
   // Choose a tool first, so the test can see that closing the sheet

@@ -75,7 +75,7 @@ function renderSignatureTabs(mode: SignatureMode, fieldType = "signature") {
       drawnPanel: createElement(
         "div",
         null,
-        createElement("canvas", { "aria-label": "Draw signature canvas" }),
+        createElement("canvas", { "aria-label": "Área para desenhar a assinatura" }),
         createElement("button", { type: "button" }, "Clear"),
       ),
       mode,
@@ -130,8 +130,8 @@ test("Type mode links both Type and Draw tabs to existing tabpanels and exposes 
     );
   }
 
-  const typeTab = tabsByLabel.get("Type")!;
-  const drawTab = tabsByLabel.get("Draw")!;
+  const typeTab = tabsByLabel.get("Digitar")!;
+  const drawTab = tabsByLabel.get("Desenhar")!;
   const typePanel = panelsById.get(typeTab.attributes["aria-controls"])!;
   const drawPanel = panelsById.get(drawTab.attributes["aria-controls"])!;
 
@@ -158,8 +158,8 @@ test("Draw mode switches selection and keeps every tab aria-controls target reso
   const tabsByLabel = new Map(
     tabs.map((tab) => [tab.innerHtml.trim(), tab] as const),
   );
-  const typeTab = tabsByLabel.get("Type")!;
-  const drawTab = tabsByLabel.get("Draw")!;
+  const typeTab = tabsByLabel.get("Digitar")!;
+  const drawTab = tabsByLabel.get("Desenhar")!;
   const typePanel = panelsById.get(typeTab.attributes["aria-controls"])!;
   const drawPanel = panelsById.get(drawTab.attributes["aria-controls"])!;
 
@@ -172,7 +172,7 @@ test("Draw mode switches selection and keeps every tab aria-controls target reso
   assert.equal("hidden" in typePanel.attributes, true);
   assert.equal("hidden" in drawPanel.attributes, false);
   assert.equal(typePanel.innerHtml, "");
-  assert.match(drawPanel.innerHtml, /aria-label="Draw signature canvas"/);
+  assert.match(drawPanel.innerHtml, /aria-label="Área para desenhar a assinatura"/);
   assert.match(drawPanel.innerHtml, />Clear</);
 });
 
@@ -217,7 +217,7 @@ test("Upload and Saved tabs appear only with their panels and show only the acti
       drawnPanel: createElement("canvas"),
       mode: "saved",
       onModeChange: () => undefined,
-      savedPanel: createElement("img", { alt: "Your saved signature" }),
+      savedPanel: createElement("img", { alt: "Sua assinatura salva" }),
       typedPanel: createElement("input"),
       uploadedPanel: createElement("input", { type: "file" }),
     }),
@@ -227,10 +227,10 @@ test("Upload and Saved tabs appear only with their panels and show only the acti
 
   assert.deepEqual(
     tabs.map((tab) => tab.innerHtml.trim()),
-    ["Type", "Draw", "Upload", "Saved"],
+    ["Digitar", "Desenhar", "Enviar", "Salvas"],
   );
   assert.equal(panels.length, 4);
-  assert.match(html, /Your saved signature/);
+  assert.match(html, /Sua assinatura salva/);
   assert.doesNotMatch(html, /type="file"/);
   assert.equal(
     findElementsByRole(renderSignatureTabs("typed"), "tab").length,

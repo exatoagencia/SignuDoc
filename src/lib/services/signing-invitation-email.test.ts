@@ -28,33 +28,33 @@ test("an ordinary invitation says no account is needed (issue #232)", () => {
 
   assert.match(
     message.textBody,
-    /You do not need a Harbour Records account to sign\./,
+    /Você não precisa de conta no Harbour Records para assinar\./,
   );
   assert.match(
     message.htmlBody ?? "",
-    /<p>You do not need a Harbour Records account to sign\.<\/p>/,
+    /<p>Você não precisa de conta no Harbour Records para assinar\.<\/p>/,
   );
 });
 
 test("a Part 11 invitation asks for the signer's own account (issue #232)", () => {
   const message = invitation(true);
   const expected =
-    "You will be asked for the email address and password of your own Harbour Records account to sign.";
+    "Serão pedidos o e-mail e a senha da sua própria conta no Harbour Records para assinar.";
 
-  assert.ok(!message.textBody.includes("do not need"));
-  assert.ok(!(message.htmlBody ?? "").includes("do not need"));
+  assert.ok(!message.textBody.includes("não precisa"));
+  assert.ok(!(message.htmlBody ?? "").includes("não precisa"));
   assert.ok(message.textBody.includes(expected));
   assert.ok((message.htmlBody ?? "").includes(`<p>${expected}</p>`));
 });
 
 test("the account line follows the requested action", () => {
   assert.equal(
-    buildAccountLine("SignuDoc", "approve"),
-    "You do not need a SignuDoc account to approve.",
+    buildAccountLine("SignuDoc", "aprovar"),
+    "Você não precisa de conta no SignuDoc para aprovar.",
   );
   assert.equal(
-    buildAccountLine("SignuDoc", "sign", true),
-    "You will be asked for the email address and password of your own SignuDoc account to sign.",
+    buildAccountLine("SignuDoc", "assinar", true),
+    "Serão pedidos o e-mail e a senha da sua própria conta no SignuDoc para assinar.",
   );
 });
 
@@ -69,11 +69,11 @@ test("an invitation to an address another signer shares names who it is for", ()
     signingUrl: "https://sign.example.com/sign/token",
   });
   const line =
-    "This link is for Sam Lee only. Anyone else who shares this email address gets their own link.";
+    "Este link é só para Sam Lee. Quem mais usa este e-mail recebe o próprio link.";
 
   assert.equal(
     shared.subject,
-    'For Sam Lee: Ada Admin requested your signature on "Loan agreement"',
+    'Para Sam Lee: Ada Admin pediu sua assinatura em "Loan agreement"',
   );
   assert.ok(shared.textBody.includes(line));
   assert.ok((shared.htmlBody ?? "").includes(`<p>${line}</p>`));
@@ -83,7 +83,7 @@ test("an invitation to an address another signer shares names who it is for", ()
 
   assert.equal(
     ordinary.subject,
-    'Ada Admin requested your signature on "Batch record"',
+    'Ada Admin pediu sua assinatura em "Batch record"',
   );
   assert.ok(!ordinary.textBody.includes("shares this email address"));
 });
@@ -91,7 +91,7 @@ test("an invitation to an address another signer shares names who it is for", ()
 test("a subject names the signer only when their address is shared", () => {
   assert.equal(
     subjectForSigner('Your code for "Lease"', "Ann", true),
-    'For Ann: Your code for "Lease"',
+    'Para Ann: Your code for "Lease"',
   );
   assert.equal(
     subjectForSigner('Your code for "Lease"', "Ann", false),

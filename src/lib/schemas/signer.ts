@@ -18,9 +18,9 @@ import {
 export const signerStatusSchema = z.enum(signerStatuses);
 export const recipientRoleSchema = z.enum(recipientRoles);
 export const duplicateSignerEmailMessage =
-  "Two signers can share an email address only if their names are different.";
+  "Dois signatários só podem compartilhar um e-mail se os nomes forem diferentes.";
 export const duplicateCopyRecipientEmailMessage =
-  "This address is already a signer or a copy recipient.";
+  "Este endereço já é de um signatário ou destinatário de cópia.";
 
 /**
  * Who a signer is, for telling the signers of one envelope apart. Two
@@ -110,7 +110,7 @@ export function sharedEmailSameStepMessage(
   first: string,
   second: string,
 ): string {
-  return `${first.trim()} and ${second.trim()} share an email address, so they sign one after the other. Put them in different steps of the signing order.`;
+  return `${first.trim()} e ${second.trim()} compartilham um e-mail, então assinam um depois do outro. Coloque-os em etapas diferentes da ordem de assinatura.`;
 }
 
 /** Someone who receives the finished document without signing it. */
@@ -178,7 +178,7 @@ export const signerListSchema = z
       if (signOrders.has(signer.signOrder)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Each signer must have a unique routing order",
+          message: "Cada signatário deve ter uma posição única na ordem",
           path: [index, "signOrder"],
         });
       }
@@ -257,12 +257,12 @@ export const MAX_DECLINE_REASON_LENGTH = 1000;
 export const declineEnvelopeSchema = z.object({
   reason: optionalTrimmedString(
     MAX_DECLINE_REASON_LENGTH,
-    "Keep the reason to 1,000 characters or fewer.",
+    "Use no máximo 1.000 caracteres no motivo.",
   ),
 });
 
 export const missingCorrectedSignerFieldsMessage =
-  "Provide a name, an email address, or both.";
+  "Informe um nome, um e-mail ou os dois.";
 
 /** Name and/or email for a signer who has not signed or declined. */
 export const correctSentSignerSchema = z

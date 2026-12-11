@@ -492,7 +492,7 @@ test("correcting a notified signer rotates the link and emails the new address",
   assert.equal(stored.email_code_sent_at, null);
 
   await assert.rejects(getSigningPayloadForToken(oldToken, { database }), {
-    message: "This link has expired.",
+    message: "Este link expirou.",
     name: "SigningAccessError",
   });
   await assert.rejects(
@@ -904,7 +904,7 @@ test("recipient certificates omit a correction's previous email", async () => {
   assert.ok(full.includes(previousEmail));
   assert.ok(full.includes("Signer email corrected from"));
   assert.ok(!redacted.includes(previousEmail));
-  assert.ok(redacted.includes("Signer email was corrected"));
+  assert.ok(redacted.includes("O e-mail do signatário foi corrigido"));
 });
 
 test("the certificate credits consent recorded after a signer correction", async () => {
@@ -947,7 +947,7 @@ test("the certificate credits consent recorded after a signer correction", async
   await consent(match[1]!);
 
   const { full } = await renderCorrectionCertificates(envelopeId);
-  const signersSection = (full.split("Audit events")[0] ?? "").replace(
+  const signersSection = (full.split("Eventos de auditoria")[0] ?? "").replace(
     /\s+/g,
     " ",
   );
@@ -1341,7 +1341,7 @@ test("overlapping successful corrections record audit events in save order", asy
   await consent(match[1]!);
 
   const { full } = await renderCorrectionCertificates(envelopeId);
-  const signersSection = (full.split("Audit events")[0] ?? "").replace(
+  const signersSection = (full.split("Eventos de auditoria")[0] ?? "").replace(
     /\s+/g,
     " ",
   );
@@ -1461,7 +1461,7 @@ test("a failed invitation restores consent and keeps it on the certificate", asy
   assert.deepEqual(await auditEvents(envelopeId), ["consented", "viewed"]);
 
   const { full } = await renderCorrectionCertificates(envelopeId);
-  const signersSection = (full.split("Audit events")[0] ?? "").replace(
+  const signersSection = (full.split("Eventos de auditoria")[0] ?? "").replace(
     /\s+/g,
     " ",
   );

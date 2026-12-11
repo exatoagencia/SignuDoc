@@ -133,7 +133,7 @@ export function assertThumbnailImage(bytes: Uint8Array): JpegDimensions {
   }
 
   if (bytes.length > THUMBNAIL_MAX_BYTES) {
-    throw new ThumbnailValidationError("The thumbnail is too large.");
+    throw new ThumbnailValidationError("A miniatura é grande demais.");
   }
 
   const dimensions = readJpegDimensions(bytes);

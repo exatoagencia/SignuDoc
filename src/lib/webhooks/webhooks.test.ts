@@ -116,7 +116,7 @@ test("a name that resolves to a private address is never called", async () => {
     assert.equal(result.status, null);
     assert.match(
       result.status === null ? result.error : "",
-      /private address/,
+      /endereço privado/,
       JSON.stringify(addresses),
     );
   }

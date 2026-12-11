@@ -1,11 +1,11 @@
 import type { FrameLocator, Page } from "@playwright/test";
 
 export async function finishOrdinarySigning(page: Page | FrameLocator) {
-  const finish = page.getByRole("dialog", { name: "Finish signing?" });
+  const finish = page.getByRole("dialog", { name: "Concluir a assinatura?" });
   await finish
     .getByRole("checkbox", {
-      name: "I agree to use electronic records and signatures",
+      name: "Concordo em usar registros e assinaturas eletrônicas",
     })
     .check();
-  await finish.getByRole("button", { name: "Finish signing" }).click();
+  await finish.getByRole("button", { name: "Concluir assinatura" }).click();
 }

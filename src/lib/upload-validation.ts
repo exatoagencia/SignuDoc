@@ -7,16 +7,16 @@ import { MAX_PDF_PAGES } from "./types/domain.ts";
 // Matches envelopeTitleSchema in src/lib/schemas/common.ts.
 export const ENVELOPE_TITLE_MAX_LENGTH = 160;
 
-export const ENVELOPE_TITLE_REQUIRED_MESSAGE = "Give the envelope a title.";
-export const ENVELOPE_TITLE_TOO_LONG_MESSAGE = `Envelope title must be ${String(ENVELOPE_TITLE_MAX_LENGTH)} characters or fewer.`;
-export const ENVELOPE_TITLE_LIMIT_REACHED_MESSAGE = `Maximum ${String(ENVELOPE_TITLE_MAX_LENGTH)} characters reached.`;
+export const ENVELOPE_TITLE_REQUIRED_MESSAGE = "Dê um título ao envelope.";
+export const ENVELOPE_TITLE_TOO_LONG_MESSAGE = `O título do envelope deve ter no máximo ${String(ENVELOPE_TITLE_MAX_LENGTH)} caracteres.`;
+export const ENVELOPE_TITLE_LIMIT_REACHED_MESSAGE = `Limite de ${String(ENVELOPE_TITLE_MAX_LENGTH)} caracteres atingido.`;
 
-const DEFAULT_CREATE_ERROR_MESSAGE = "Something went wrong. Please try again.";
+const DEFAULT_CREATE_ERROR_MESSAGE = "Algo deu errado. Tente novamente.";
 
 const KNOWN_TITLE_SUGGESTIONS: Record<string, string> = {
-  "nda-clientbravo-2026.pdf": "NDA - Client Bravo",
-  "nda-client-bravo-2026.pdf": "NDA - Client Bravo",
-  "vendor-agreement-two-signer.pdf": "Vendor agreement - two signer flow",
+  "nda-clientbravo-2026.pdf": "Contrato - Cliente Bravo",
+  "nda-client-bravo-2026.pdf": "Contrato - Cliente Bravo",
+  "vendor-agreement-two-signer.pdf": "Contrato de fornecedor - dois signatários",
 };
 
 // Server 400/413 messages that reject the selected PDF itself rather than the
@@ -131,6 +131,10 @@ function isFileRejectionMessage(rawMessage: string): boolean {
   return (
     /\bpdf\b/.test(lower) ||
     lower.includes("20 mb limit") ||
+    lower.includes("limite de 20 mb") ||
+    lower.includes("limite de 20 mb") ||
+    lower.includes("limite de 20 mb") ||
+    lower.includes("limite de 20 mb") ||
     lower.includes("file exceeds")
   );
 }
@@ -149,7 +153,7 @@ export function classifyEnvelopeCreateFailure(input: {
   if (input.status === 413) {
     return {
       clearSelectedFile: true,
-      message: rawMessage || "This file exceeds the 20 MB limit.",
+      message: rawMessage || "Este arquivo passa do limite de 20 MB.",
       target: "upload",
     };
   }

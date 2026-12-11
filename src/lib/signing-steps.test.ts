@@ -224,14 +224,14 @@ test("moving a signer leaves everyone else in their step", () => {
 });
 
 test("a signing order counts approvers apart from signers", () => {
-  assert.equal(describeSigningOrderCount([{ role: "signer" }]), "1 signer");
-  assert.equal(describeSigningOrderCount([{}, {}]), "2 signers");
+  assert.equal(describeSigningOrderCount([{ role: "signer" }]), "1 signatário");
+  assert.equal(describeSigningOrderCount([{}, {}]), "2 signatários");
   assert.equal(
     describeSigningOrderCount([
       { role: "approver" },
       { role: "signer" },
       { role: "signer" },
     ]),
-    "2 signers · 1 approver",
+    "2 signatários · 1 aprovador",
   );
 });

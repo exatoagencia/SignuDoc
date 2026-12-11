@@ -11,13 +11,13 @@ import {
   saveSignature,
 } from "@/lib/saved-signature";
 
-const UNCONFIRMED = "Confirm your email address to keep a signature.";
+const UNCONFIRMED = "Confirme seu endereço de e-mail para guardar uma assinatura.";
 
 export async function PUT(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
   if (!hasConfirmedEmail(session.user)) {
@@ -32,7 +32,7 @@ export async function PUT(request: Request) {
 
   if (!body) {
     return NextResponse.json(
-      { error: "The signature image is too large." },
+      { error: "A imagem da assinatura é grande demais." },
       { status: 413 },
     );
   }
@@ -56,7 +56,7 @@ export async function PUT(request: Request) {
     }
 
     return NextResponse.json(
-      { error: "Unable to save your signature." },
+      { error: "Não foi possível salvar sua assinatura." },
       { status: 500 },
     );
   }
@@ -68,7 +68,7 @@ export async function DELETE(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
   if (!hasConfirmedEmail(session.user)) {

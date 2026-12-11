@@ -86,7 +86,7 @@ test("domain sign-up takes addresses at the listed domains and no others", () =>
       allowed: false,
       code: "signup_domain_not_allowed",
       message:
-        "Accounts can be created with an email address at @acme.com or @acme.co.uk.",
+        "Contas podem ser criadas com e-mail em @acme.com ou @acme.co.uk.",
     });
   }
 });
@@ -99,7 +99,7 @@ test("closed sign-up takes nobody, and so does a domain rule with no domains", (
     assert.deepEqual(evaluateSignup("jane@acme.com", policy), {
       allowed: false,
       code: "signup_closed",
-      message: "New accounts are not being accepted.",
+      message: "Este site não está aceitando novas contas.",
     });
   }
 });
@@ -107,17 +107,17 @@ test("closed sign-up takes nobody, and so does a domain rule with no domains", (
 test("the rule is described in one sentence", () => {
   assert.equal(
     describeSignupPolicy({ allowedEmailDomains: [], signupMode: "open" }),
-    "Anyone can create an account.",
+    "Qualquer pessoa pode criar conta.",
   );
   assert.equal(
     describeSignupPolicy({
       allowedEmailDomains: ["a.com", "b.com", "c.com"],
       signupMode: "domains",
     }),
-    "Accounts can be created with an email address at @a.com, @b.com or @c.com.",
+    "Contas podem ser criadas com e-mail em @a.com, @b.com ou @c.com.",
   );
   assert.equal(
     describeSignupPolicy({ allowedEmailDomains: [], signupMode: "closed" }),
-    "New accounts are not being accepted.",
+    "Este site não está aceitando novas contas.",
   );
 });

@@ -26,26 +26,26 @@ async function signFromInvitation(browser: Browser, email: string) {
 
   await signerPage.goto(extractLink(invitation.text, "/sign/"));
 
-  const consent = signerPage.getByRole("dialog", { name: "Before you sign" });
+  const consent = signerPage.getByRole("dialog", { name: "Antes de assinar" });
 
   await consent
     .getByRole("checkbox", {
-      name: "I agree to use electronic records and signatures",
+      name: "Concordo em usar registros e assinaturas eletrônicas",
     })
     .check();
-  await consent.getByRole("button", { name: "Agree and continue" }).click();
+  await consent.getByRole("button", { name: "Concordar e continuar" }).click();
   await expect(consent).toBeHidden();
   await signerPage
     .getByRole("button", { exact: true, name: "Signature" })
     .click();
   await signerPage
-    .getByRole("dialog", { name: "Add your signature" })
-    .getByRole("button", { name: "Apply signature" })
+    .getByRole("dialog", { name: "Adicione sua assinatura" })
+    .getByRole("button", { name: "Aplicar assinatura" })
     .click();
   await signerPage.getByRole("button", { name: "Finish" }).click();
   await signerPage
-    .getByRole("dialog", { name: "Finish signing?" })
-    .getByRole("button", { name: "Finish signing" })
+    .getByRole("dialog", { name: "Concluir a assinatura?" })
+    .getByRole("button", { name: "Concluir assinatura" })
     .click();
   await expect(signerPage).toHaveURL(/\/sign\/[^/]+\/done/);
   await context.close();
@@ -65,15 +65,15 @@ test("two signers of one step sign in any order, then the next step is invited",
     const pdfPath = await writeSamplePdf(testInfo.outputPath("together.pdf"));
 
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("Signing at the same time");
-    await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+    await page.getByLabel("Título do envelope").fill("Signing at the same time");
+    await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
     await page.getByRole("button", { name: "Next ->" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
     for (const [index, signer] of SIGNERS.entries()) {
       if (index > 0) {
         await page
-          .getByRole("button", { name: "+ Add another signer" })
+          .getByRole("button", { name: "+ Adicionar outro signatário" })
           .click();
       }
 
@@ -91,7 +91,7 @@ test("two signers of one step sign in any order, then the next step is invited",
     await expect(
       page.getByRole("checkbox", { name: "Sign at the same time as Signer 2" }),
     ).not.toBeChecked();
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
 
     const placementTarget = page.getByLabel("Place Signature on page 1");
@@ -117,22 +117,22 @@ test("two signers of one step sign in any order, then the next step is invited",
       await expect(page.getByRole("status")).toHaveText("Saved");
     }
 
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/review$/);
     await expect(
       page.getByText("everyone numbered 1 receives an email", { exact: false }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await expect(confirmation).toContainText(
       "Avery Together and Blake Together will be notified immediately, to sign at the same time.",
     );
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
   });
 

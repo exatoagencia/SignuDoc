@@ -34,14 +34,14 @@ export async function applyRateLimit(
   logSecurityEvent("warn", {
     category: input.category,
     ipAddress: getClientIpAddress(input.request.headers),
-    message: "Rate limit exceeded.",
+    message: "Limite de requisições excedido.",
     path: getRequestPathname(input.request),
     userId: input.userId ?? null,
   });
 
   return NextResponse.json(
     {
-      error: input.message ?? "Too many requests. Please try again soon.",
+      error: input.message ?? "Muitas solicitações. Tente novamente em instantes.",
     },
     {
       headers: { "retry-after": String(decision.retryAfterSeconds) },

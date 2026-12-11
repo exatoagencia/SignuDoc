@@ -28,7 +28,7 @@ export function parseSignatureDataUrl(dataUrl: unknown): Uint8Array {
     typeof dataUrl === "string" ? dataUrl.trim().match(PNG_DATA_URL) : null;
 
   if (!match?.[1]) {
-    throw new SavedSignatureError("The signature must be a PNG image.");
+    throw new SavedSignatureError("A assinatura deve ser uma imagem PNG.");
   }
 
   const bytes = new Uint8Array(
@@ -36,11 +36,11 @@ export function parseSignatureDataUrl(dataUrl: unknown): Uint8Array {
   );
 
   if (bytes.length === 0) {
-    throw new SavedSignatureError("Choose a signature image.");
+    throw new SavedSignatureError("Escolha uma imagem de assinatura.");
   }
 
   if (bytes.length > MAX_DRAWN_SIGNATURE_BYTES) {
-    throw new SavedSignatureError("The signature image is too large.", 413);
+    throw new SavedSignatureError("A imagem da assinatura é grande demais.", 413);
   }
 
   let complete = false;
@@ -56,7 +56,7 @@ export function parseSignatureDataUrl(dataUrl: unknown): Uint8Array {
 
   if (!complete) {
     throw new SavedSignatureError(
-      "This image is damaged or incomplete. Choose another file.",
+      "Esta imagem está danificada ou incompleta. Escolha outro arquivo.",
     );
   }
 

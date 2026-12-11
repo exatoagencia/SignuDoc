@@ -560,7 +560,7 @@ test("a failed try is retried later with the same payload, then given up", async
   assert.equal(row!.status, "failed");
   assert.equal(row!.nextAttemptAt, null);
 
-  // "Send again" gives it a full set of tries.
+  // "Enviar de novo" gives it a full set of tries.
   answer = () => 204;
   assert.ok(await resendWebhookDelivery(row!.id, database));
   await drainWebhookDeliveries({ database, env });
@@ -1060,7 +1060,7 @@ test("a retry is dropped once its envelope is deleted, even after a first try", 
   assert.equal((await drainWebhookDeliveries({ database, env })).dropped, 1);
   assert.equal(received.length, 1);
 
-  // "Send again" does not bring it back either.
+  // "Enviar de novo" does not bring it back either.
   assert.ok(await resendWebhookDelivery(tried!.id, database));
   assert.equal((await drainWebhookDeliveries({ database, env })).dropped, 1);
   assert.equal(received.length, 1);

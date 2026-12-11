@@ -19,7 +19,7 @@ async function handle(request: Request) {
   const caller = identifyRetentionCaller(request.headers.get("authorization"));
 
   if (caller === "denied") {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
   try {
@@ -44,7 +44,7 @@ async function handle(request: Request) {
     logRouteError(error, {
       category: "webhook_drain_failure",
       ipAddress: getClientIpAddress(request.headers),
-      message: "Sending webhook deliveries failed.",
+      message: "O envio dos webhooks falhou.",
       path: getRequestPathname(request),
     });
 

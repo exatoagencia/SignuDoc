@@ -414,7 +414,7 @@ test("someone with an unconfirmed password account stays signed out on SSO until
   assert.match(describeSsoError(errorCode), /email address must be confirmed/i);
   assert.notEqual(
     describeSsoError(errorCode),
-    "Single sign-on did not finish. Please try again.",
+    "O login único não terminou. Tente novamente.",
   );
 
   const failed = (await listSystemAuditEvents({ limit: 100 }, database)).find(

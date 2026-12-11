@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Unable to create the draft envelope." },
+      { error: "Não foi possível criar o rascunho do envelope." },
       { status: 500 },
     );
   } finally {
@@ -112,7 +112,7 @@ type DraftRequest = {
   title: string;
 };
 
-function invalidRequest(message = "Invalid envelope request.") {
+function invalidRequest(message = "Pedido de envelope inválido.") {
   return NextResponse.json({ error: message }, { status: 400 });
 }
 
@@ -127,7 +127,7 @@ async function readFormRequest(
 
   if (declaredLength > MAX_REQUEST_BODY_BYTES) {
     return NextResponse.json(
-      { error: "This file exceeds the 20 MB limit." },
+      { error: "Este arquivo passa do limite de 20 MB." },
       { status: 413 },
     );
   }
@@ -136,7 +136,7 @@ async function readFormRequest(
 
   if (!formData) {
     return invalidRequest(
-      "The upload could not be read. Choose the PDF again and retry.",
+      "Não foi possível ler o envio. Escolha o PDF de novo e tente outra vez.",
     );
   }
 
@@ -148,7 +148,7 @@ async function readFormRequest(
   }
 
   if (!(uploadedFile instanceof File)) {
-    return invalidRequest("A PDF file is required.");
+    return invalidRequest("É preciso um arquivo PDF.");
   }
 
   return {
@@ -176,7 +176,7 @@ async function readDirectUploadRequest(
   userId: string,
 ): Promise<DraftRequest | Response> {
   if (!supportsDirectUploads()) {
-    return invalidRequest("Direct uploads are not available on this install.");
+    return invalidRequest("Envios diretos não estão disponíveis nesta instalação.");
   }
 
   const parsedRequest = directUploadRequestSchema.safeParse(
@@ -196,7 +196,7 @@ async function readDirectUploadRequest(
   // Checked here as well as on read, so that nothing outside the user's
   // own pending folder can ever be handed to cleanUp.
   if (!isPendingUploadKey(uploadKey, userId)) {
-    return invalidRequest("Invalid upload reference.");
+    return invalidRequest("Referência de envio inválida.");
   }
 
   // Created on first use, inside the caller's error handling.

@@ -14,7 +14,7 @@ export const MAX_RADIO_GROUP_BUTTONS = 20;
 export const MAX_CHECKBOX_GROUP_BOXES = 20;
 export const MAX_NUMBER_ENTRY_LENGTH = 40;
 
-export const NUMBER_ENTRY_MESSAGE = "Enter a number, such as 1250 or 12.5.";
+export const NUMBER_ENTRY_MESSAGE = "Digite um número, como 1250 ou 12.5.";
 
 // Plain digits with an optional sign and decimal part, or the same with a
 // comma between every three digits. A comma used as a decimal mark ("12,5")
@@ -207,7 +207,7 @@ export function selectionRuleNeedsAnswer(rule: SelectionRule): boolean {
 }
 
 function boxes(count: number): string {
-  return count === 1 ? "1 box" : `${String(count)} boxes`;
+  return count === 1 ? "1 caixa" : `${String(count)} caixas`;
 }
 
 /** The rule of a checkbox group, as an instruction to the signer. */
@@ -219,13 +219,13 @@ export function describeSelectionRule(
 
   switch (rule) {
     case "at_least":
-      return `Tick at least ${boxes(wanted)}`;
+      return `Marque pelo menos ${boxes(wanted)}`;
     case "at_most":
-      return `Tick at most ${boxes(wanted)}`;
+      return `Marque no máximo ${boxes(wanted)}`;
     case "exactly":
-      return `Tick exactly ${boxes(wanted)}`;
+      return `Marque exatamente ${boxes(wanted)}`;
     case "all":
-      return "Tick every box";
+      return "Marque todas as caixas";
   }
 }
 
@@ -326,13 +326,13 @@ export function describeChoiceFieldProblem(
 ): string {
   switch (problem.kind) {
     case "dropdown_options":
-      return `A dropdown for ${signerName} needs at least two choices. Select it and add them.`;
+      return `Uma lista suspensa de ${signerName} precisa de pelo menos duas opções. Selecione-a e adicione as opções.`;
     case "radio_group_size":
-      return `A radio button for ${signerName} is on its own. Add another button to its group, or remove it.`;
+      return `Um botão de opção de ${signerName} está sozinho. Adicione outro botão ao grupo, ou remova-o.`;
     case "checkbox_group_size":
-      return `A checkbox group for ${signerName} has only one box. Add another box to the group, or remove it.`;
+      return `Um grupo de caixas de ${signerName} tem só uma caixa. Adicione outra caixa ao grupo, ou remova-o.`;
     case "checkbox_group_rule":
-      return `A checkbox group for ${signerName} asks for more ticked boxes than it has. Add boxes, or lower the number.`;
+      return `Um grupo de caixas de ${signerName} pede mais caixas marcadas do que tem. Adicione caixas ou diminua o número.`;
   }
 }
 
@@ -366,7 +366,7 @@ export function countAnswerableFields<
 }
 
 export const DROPDOWN_ENTRY_MESSAGE =
-  "Choose one of the listed options in each dropdown.";
+  "Escolha uma das opções listadas em cada lista suspensa.";
 
 /**
  * What is wrong with what a signer entered in a number or dropdown field,
@@ -508,5 +508,5 @@ export function judgeCheckboxGroups<Field extends ChoiceField>(
 export function describeCheckboxGroupProblem(
   problem: CheckboxGroupProblem,
 ): string {
-  return `${describeSelectionRule(problem.selectionRule, problem.selectionCount)} in each checkbox group.`;
+  return `${describeSelectionRule(problem.selectionRule, problem.selectionCount)} em cada grupo de caixas de seleção.`;
 }

@@ -174,20 +174,20 @@ export function buildExpiryNotice(envelope: ExpiredEnvelopeRow) {
   const appUrl = resolveAppUrl();
   const link = appUrl ? `${appUrl}/envelopes/${envelope.id}` : null;
   const waitingOn = envelope.waitingOn
-    ? ` It was still waiting on ${envelope.waitingOn}.`
+    ? ` Ainda faltava ${envelope.waitingOn}.`
     : "";
   const recoveryLine =
     envelope.delivery === "embedded"
-      ? "To give signers more time, open the envelope and set a new deadline. Previous embedded signing links stay expired, so your app will need to request a fresh signing link before signing can resume. If the document is no longer needed, void it."
-      : "To give signers more time, open the envelope and set a new deadline. The signing link that was already sent will work again. If the document is no longer needed, void it.";
+      ? "Para dar mais tempo aos signatários, abra o envelope e defina um novo prazo. Os links de assinatura incorporada anteriores continuam expirados, então seu app precisará pedir um novo link antes de a assinatura continuar. Se o documento não for mais necessário, anule-o."
+      : "Para dar mais tempo aos signatários, abra o envelope e defina um novo prazo. O link de assinatura já enviado volta a funcionar. Se o documento não for mais necessário, anule-o.";
 
   return {
-    subject: `"${envelope.title}" expired before everyone signed`,
+    subject: `"${envelope.title}" expirou antes de todos assinarem`,
     template: "expiry_notice" as const,
     textBody: [
-      `Hello ${envelope.ownerName?.trim() || envelope.ownerEmail},`,
+      `Olá, ${envelope.ownerName?.trim() || envelope.ownerEmail},`,
       "",
-      `The deadline for "${envelope.title}" passed on ${formatDeadline(envelope.expiresAt)}.${waitingOn} Nobody can sign it now.`,
+      `O prazo de "${envelope.title}" terminou em ${formatDeadline(envelope.expiresAt)}.${waitingOn} Ninguém pode assiná-lo agora.`,
       "",
       recoveryLine,
       ...(link ? ["", link] : []),

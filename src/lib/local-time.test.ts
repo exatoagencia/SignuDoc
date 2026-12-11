@@ -10,15 +10,15 @@ test("a moment is written in the reader's time zone, which is named", () => {
 
   assert.equal(
     formatLocalTime(sentAt, "shortDateTime", "America/Detroit"),
-    "Nov 18, 6:00 PM EST",
+    "18 de nov., 18:00 GMT-5",
   );
   assert.equal(
     formatLocalTime(sentAt, "shortDateTime", "Europe/Belgrade"),
-    "Nov 19, 12:00 AM GMT+1",
+    "19 de nov., 00:00 GMT+1",
   );
   assert.equal(
     formatLocalTime(sentAt, "shortDateTime", "UTC"),
-    "Nov 18, 11:00 PM UTC",
+    "18 de nov., 23:00 UTC",
   );
 });
 
@@ -28,20 +28,20 @@ test("a date is the reader's calendar day, not the day in UTC", () => {
 
   assert.equal(
     formatLocalTime(timestamp, "date", "America/Detroit"),
-    "December 18, 2026",
+    "18 de dezembro de 2026",
   );
   assert.equal(
     formatLocalTime(timestamp, "shortDate", "America/Detroit"),
-    "Dec 18, 2026",
+    "18 de dez. de 2026",
   );
   assert.equal(
     formatLocalTime(timestamp, "dateTime", "America/Detroit"),
-    "December 18, 2026 at 9:00 PM EST",
+    "18 de dezembro de 2026 às 21:00 GMT-5",
   );
-  assert.equal(formatLocalTime(timestamp, "date", "UTC"), "December 19, 2026");
+  assert.equal(formatLocalTime(timestamp, "date", "UTC"), "19 de dezembro de 2026");
   assert.equal(
     formatLocalTime(timestamp, "dateTime", "UTC"),
-    "December 19, 2026 at 2:00 AM UTC",
+    "19 de dezembro de 2026 às 02:00 UTC",
   );
 });
 
@@ -52,7 +52,7 @@ test("the hour that happens twice when clocks go back is told apart", () => {
       "shortDateTime",
       "America/Detroit",
     ),
-    "Nov 1, 1:30 AM EDT",
+    "1 de nov., 01:30 GMT-4",
   );
   assert.equal(
     formatLocalTime(
@@ -60,6 +60,6 @@ test("the hour that happens twice when clocks go back is told apart", () => {
       "shortDateTime",
       "America/Detroit",
     ),
-    "Nov 1, 1:30 AM EST",
+    "1 de nov., 01:30 GMT-5",
   );
 });

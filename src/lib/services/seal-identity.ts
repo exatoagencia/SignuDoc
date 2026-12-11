@@ -197,7 +197,7 @@ async function identityFromDatabase(
       publicKeyEncoding: { format: "pem", type: "spki" },
     });
     const generated = createSelfSignedSealIdentity({
-      commonName: `${branding.organizationName ?? branding.productName} document seal`,
+      commonName: `Selo de documentos de ${branding.organizationName ?? branding.productName}`,
       organization: branding.organizationName,
       privateKeyPem: privateKey,
       publicKeyPem: publicKey,
@@ -275,8 +275,8 @@ export async function saveInstallSealedPdf(
     name: branding.organizationName ?? branding.productName,
     reason:
       purpose === "signed-document"
-        ? `Signed with ${branding.productName}; sealed so that later changes are detectable`
-        : `${branding.productName} audit certificate`,
+        ? `Assinado com ${branding.productName}; selado para que alterações posteriores sejam detectáveis`
+        : `Certificado de auditoria de ${branding.productName}`,
     timestampUrl,
   };
 

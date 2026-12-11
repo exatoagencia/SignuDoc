@@ -63,7 +63,7 @@ export async function issueApiUpload(
   const pathname = pendingUploadKeyFor(userId, uploadId);
 
   if (!pathname) {
-    throw new Error("Could not build an upload path for this account.");
+    throw new Error("Não foi possível montar um caminho de envio para esta conta.");
   }
 
   const validUntil = now + UPLOAD_URL_LIFETIME_MS;

@@ -41,10 +41,10 @@ test("capturing and restoring focus returns keyboard focus to the opener button 
   const documentElement = makeElement();
 
   for (const openerLabel of [
-    "Delete draft",
-    "Send envelope",
-    "Void envelope",
-    "Copy to new draft",
+    "Excluir rascunho",
+    "Enviar envelope",
+    "Anular envelope",
+    "Copiar para novo rascunho",
   ]) {
     const opener = makeElement();
     const doc = { activeElement: opener, body, documentElement };

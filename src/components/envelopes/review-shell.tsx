@@ -27,9 +27,9 @@ import {
 } from "@/lib/types/domain";
 import { getSignerPalette } from "./signer-palette";
 
-const envelopeSteps = ["Upload", "Signers", "Place fields", "Review"];
+const envelopeSteps = ["Envio", "Signatários", "Posicionar campos", "Revisão"];
 const redirectDelayMs = 1200;
-const defaultSendErrorMessage = "Failed to send. Please try again.";
+const defaultSendErrorMessage = "Falha ao enviar. Tente novamente.";
 
 type ReviewShellProps = {
   envelopeId: string;
@@ -78,16 +78,16 @@ type SignatureLevel = "advanced" | "qualified" | "simple";
 function describeSignatureLevel(level: SignatureLevel, providerName: string) {
   switch (level) {
     case "advanced":
-      return `Advanced electronic signatures through ${providerName}`;
+      return `Assinaturas eletrônicas avançadas via ${providerName}`;
     case "qualified":
-      return `Qualified electronic signatures through ${providerName}`;
+      return `Assinaturas eletrônicas qualificadas via ${providerName}`;
     default:
-      return "SignuDoc signatures";
+      return "Assinaturas do SignuDoc";
   }
 }
 
 function buildSuccessMessage(firstSignerName: string) {
-  return `Envelope sent. ${firstSignerName} has been notified.`;
+  return `Envelope enviado. ${firstSignerName} foi avisado.`;
 }
 
 export function ReviewShell({
@@ -180,7 +180,7 @@ export function ReviewShell({
       }
 
       const notifiedSignerName =
-        payload?.notifiedSignerName?.trim() || firstSigner?.name || "Signer 1";
+        payload?.notifiedSignerName?.trim() || firstSigner?.name || "Signatário 1";
       const redirectPath = payload?.redirectPath || `/envelopes/${envelopeId}`;
 
       setIsConfirmationOpen(false);
@@ -210,8 +210,8 @@ export function ReviewShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 4 of 4 - Review and send"
-          title="New envelope"
+          description="Passo 4 de 4 - Revisar e enviar"
+          title="Novo envelope"
         />
         <StepIndicator current={4} steps={envelopeSteps} />
         <StatusPanel
@@ -220,11 +220,11 @@ export function ReviewShell({
               onClick={() => window.location.reload()}
               variant="secondary"
             >
-              Retry
+              Tentar de novo
             </ShellButton>
           }
-          description="We couldn't load this draft summary. Try again after checking the earlier steps."
-          title="Couldn't load the review summary"
+          description="Não foi possível carregar o resumo deste rascunho. Confira os passos anteriores e tente de novo."
+          title="Não foi possível carregar o resumo"
           tone="error"
         />
       </div>
@@ -235,18 +235,18 @@ export function ReviewShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 4 of 4 - Review and send"
-          title="New envelope"
+          description="Passo 4 de 4 - Revisar e enviar"
+          title="Novo envelope"
         />
         <StepIndicator current={4} steps={envelopeSteps} />
         <StatusPanel
           action={{
             href: `/envelopes/${envelopeId}/prepare`,
-            label: "Back to prepare",
+            label: "Voltar para a preparação",
           }}
-          description="Add signers and place fields before you review the final summary for this envelope."
-          eyebrow="Incomplete draft"
-          title="Nothing to review yet"
+          description="Adicione signatários e posicione os campos antes de revisar o resumo final deste envelope."
+          eyebrow="Rascunho incompleto"
+          title="Nada para revisar ainda"
         />
       </div>
     );
@@ -280,8 +280,8 @@ export function ReviewShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Step 4 of 4 - Review and send"
-        title="New envelope"
+        description="Passo 4 de 4 - Revisar e enviar"
+        title="Novo envelope"
       />
 
       <StepIndicator current={4} steps={envelopeSteps} />
@@ -290,7 +290,7 @@ export function ReviewShell({
         <section className="notice notice-success" role="status">
           <p>{notice}</p>
           <p className="mt-0.5 font-medium text-(--secondary)">
-            Opening the envelope detail view...
+            Abrindo os detalhes do envelope...
           </p>
         </section>
       ) : null}
@@ -302,7 +302,7 @@ export function ReviewShell({
       >
         <div className="grid gap-5 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)]">
           <article className="well flex flex-col gap-5 p-5 sm:p-6">
-            <p className="section-eyebrow">Document</p>
+            <p className="section-eyebrow">Documento</p>
             <div className="flex h-56 items-center justify-center">
               <DocumentThumbnail
                 envelopeId={envelopeId}
@@ -314,7 +314,7 @@ export function ReviewShell({
                 {activeRecord.title}
               </h2>
               <p className="text-sm leading-6 text-(--secondary)">
-                {activeRecord.filename} - {activeRecord.pageCount} pages -{" "}
+                {activeRecord.filename} - {activeRecord.pageCount} páginas -{" "}
                 {activeRecord.sizeLabel}
               </p>
             </div>
@@ -323,7 +323,7 @@ export function ReviewShell({
           <article className="min-w-0">
             <div className="flex items-center justify-between gap-3 px-1">
               <h2 className="text-lg font-extrabold text-(--fg)">
-                Signing order
+                Ordem de assinatura
               </h2>
               <span className="pill pill-neutral">
                 {describeSigningOrderCount(activeRecord.signers)}
@@ -372,14 +372,14 @@ export function ReviewShell({
                               className="size-2 rounded-full"
                               style={{ backgroundColor: palette.color }}
                             />
-                            Signer {signer.order}
-                            {signer.role === "approver" ? " · Approver" : ""}
+                            Signatário {signer.order}
+                            {signer.role === "approver" ? " · Aprovador" : ""}
                           </span>
                         </div>
 
                         {signer.role === "approver" ? (
                           <p className="mt-2 text-sm leading-6 text-(--tertiary)">
-                            Approves or rejects the document. No fields.
+                            Aprova ou rejeita o documento. Sem campos.
                           </p>
                         ) : (
                           <p
@@ -402,7 +402,7 @@ export function ReviewShell({
             {activeRecord.copyRecipients.length > 0 ? (
               <div className="well mt-3 p-4">
                 <p className="text-[0.9375rem] font-bold text-(--fg)">
-                  Copies when everyone has signed
+                  Cópias quando todos assinarem
                 </p>
                 <ul className="mt-2 space-y-1 text-sm leading-6 text-(--secondary)">
                   {activeRecord.copyRecipients.map((recipient) => (
@@ -416,15 +416,15 @@ export function ReviewShell({
 
             <p className="notice notice-accent mt-4 font-medium">
               {signsAtTheSameTime
-                ? "After you send, everyone numbered 1 receives an email with a link to sign. Signers with the same number sign at the same time, and the next number is invited once they have all signed."
-                : "After you send, Signer 1 will receive an email with a link to sign. Each signer is notified in order after the previous signer completes."}
+                ? "Depois do envio, todos com o número 1 recebem um e-mail com um link para assinar. Signatários com o mesmo número assinam ao mesmo tempo, e o próximo número é convidado quando todos eles tiverem assinado."
+                : "Depois do envio, o Signatário 1 recebe um e-mail com um link para assinar. Cada signatário é avisado na ordem, depois que o anterior concluir."}
             </p>
 
             <div className="well mt-4 p-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="grid gap-1.5">
                   <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                    Signing deadline
+                    Prazo para assinatura
                   </span>
                   <select
                     className="field-input"
@@ -436,14 +436,14 @@ export function ReviewShell({
                   >
                     {ENVELOPE_DEADLINE_DAY_OPTIONS.map((days) => (
                       <option key={days} value={days}>
-                        {days} days
+                        {days} dias
                       </option>
                     ))}
                   </select>
                 </label>
                 <label className="grid gap-1.5">
                   <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                    Automatic reminders
+                    Lembretes automáticos
                   </span>
                   <select
                     className="field-input"
@@ -467,9 +467,7 @@ export function ReviewShell({
                 </label>
               </div>
               <p className="mt-3 text-sm leading-6 text-(--secondary)">
-                Signing links stop working at the deadline. Reminders go to the
-                signer whose turn it is until they sign. You can change both
-                later from the envelope.
+                Os links de assinatura param de funcionar no prazo. Os lembretes vão para o signatário da vez até ele assinar. Você pode mudar os dois depois, no envelope.
               </p>
             </div>
 
@@ -477,7 +475,7 @@ export function ReviewShell({
               <div className="well mt-4 p-4">
                 <label className="grid gap-1.5">
                   <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                    Signature type
+                    Tipo de assinatura
                   </span>
                   <select
                     className="field-input"
@@ -501,14 +499,12 @@ export function ReviewShell({
                 </label>
                 <p className="mt-3 text-sm leading-6 text-(--secondary)">
                   {signatureLevel === "simple"
-                    ? "Signers sign here, and the finished PDF is sealed by this install."
-                    : `Each signer proves who they are at ${record.signingProvider.name} and signs with a certificate in their own name. ${signatureLevel === "qualified" ? "A qualified signature needs a qualified certificate, which not every signer has. " : ""}Which type a document needs is a legal question; this is not legal advice.`}
+                    ? "Os signatários assinam aqui, e o PDF final é selado por esta instalação."
+                    : `Cada signatário comprova quem é em ${record.signingProvider.name} e assina com um certificado em seu próprio nome. ${signatureLevel === "qualified" ? "Uma assinatura qualificada exige um certificado qualificado, que nem todo signatário tem. " : ""}Qual tipo um documento exige é uma questão jurídica; isto não é aconselhamento jurídico.`}
                 </p>
                 {providerLevelBlocked ? (
                   <p className="notice notice-danger mt-3" role="alert">
-                    These signatures are added one after another, so signers
-                    cannot sign at the same time. Give each signer their own
-                    step, or choose SignuDoc signatures.
+                    Essas assinaturas são adicionadas uma após a outra, então os signatários não podem assinar ao mesmo tempo. Dê a cada signatário uma etapa própria, ou escolha assinaturas do SignuDoc.
                   </p>
                 ) : null}
               </div>
@@ -527,10 +523,10 @@ export function ReviewShell({
             href={`/envelopes/${envelopeId}/prepare`}
             variant="secondary"
           >
-            ← Back
+            ← Voltar
           </ShellButton>
           <ShellButton disabled={!canSend} onClick={openConfirmation}>
-            Send envelope
+            Enviar envelope
           </ShellButton>
         </div>
       </section>
@@ -542,7 +538,7 @@ export function ReviewShell({
           firstSignerName={
             firstStepNames.length > 1
               ? `${firstStepNames.slice(0, -1).join(", ")} and ${firstStepNames[firstStepNames.length - 1]}`
-              : (firstSigner?.name ?? "Signer 1")
+              : (firstSigner?.name ?? "Signatário 1")
           }
           firstStepSize={firstStepNames.length}
           isSending={sendPhase === "sending"}
@@ -614,21 +610,16 @@ function SignNowDialog({ emailed, onLater, onSignNow }: SignNowDialogProps) {
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>You are a signer on this document</DialogTitle>
+            <DialogTitle>Você é signatário deste documento</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-3 text-sm leading-6 text-(--secondary)">
                 {emailed ? (
                   <p>
-                    Sign it now in this browser, or later from the signing email
-                    we sent you. Signing now asks for the same checks as the
-                    emailed link.
+                    Assine agora neste navegador, ou depois pelo e-mail de assinatura que enviamos. Assinar agora pede as mesmas verificações do link por e-mail.
                   </p>
                 ) : (
                   <p>
-                    We could not email you your signing link. Sign it now in
-                    this browser, or send yourself a reminder later from the
-                    envelope page. Signing now asks for the same checks as an
-                    emailed link.
+                    Não conseguimos enviar seu link de assinatura por e-mail. Assine agora neste navegador, ou envie a si mesmo um lembrete depois, pela página do envelope. Assinar agora pede as mesmas verificações de um link por e-mail.
                   </p>
                 )}
               </div>
@@ -641,10 +632,10 @@ function SignNowDialog({ emailed, onLater, onSignNow }: SignNowDialogProps) {
               onClick={() => leave(onLater)}
               variant="secondary"
             >
-              Later
+              Depois
             </ShellButton>
             <ShellButton disabled={isLeaving} onClick={() => leave(onSignNow)}>
-              Sign now
+              Assinar agora
             </ShellButton>
           </div>
         </div>
@@ -712,23 +703,22 @@ function SendConfirmationDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Send this envelope?</DialogTitle>
+            <DialogTitle>Enviar este envelope?</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-3 text-sm leading-6 text-(--secondary)">
                 <p>
-                  &quot;{title}&quot; will be sent to{" "}
+                  &quot;{title}&quot; será enviado para{" "}
                   {describeSigningOrderPeople(signerCount, approverCount)}.{" "}
                   {peopleCount === 1
-                    ? `${firstSignerName} will be notified immediately.`
+                    ? `${firstSignerName} será avisado imediatamente.`
                     : firstStepSize > 1
-                      ? `${firstSignerName} will be notified immediately, ${approverCount > 0 ? "to act" : "to sign"} at the same time.`
-                      : `The first ${firstLabel} (${firstSignerName}) will be notified immediately.`}{" "}
-                  The request expires in {deadlineDays} days.
+                      ? `${firstSignerName} será avisado imediatamente, ${approverCount > 0 ? "para agir" : "para assinar"} ao mesmo tempo.`
+                      : `O primeiro ${firstLabel} (${firstSignerName}) será avisado imediatamente.`}{" "}
+                  O pedido expira em {deadlineDays} dias.
                 </p>
                 {signatureType ? (
                   <p>
-                    Signature type: {signatureType}. It cannot be changed once
-                    the envelope is sent.
+                    Tipo de assinatura: {signatureType}. Ele não pode ser alterado depois que o envelope é enviado.
                   </p>
                 ) : null}
               </div>
@@ -747,16 +737,14 @@ function SendConfirmationDialog({
                 }
               />
               <span className="text-sm leading-6 text-(--secondary)">
-                By sending, you confirm this document is an ordinary business
-                agreement and not a will, court order, legally required consumer
-                disclosure, or other{" "}
+                Ao enviar, você confirma que este documento é um acordo comercial comum, e não um testamento, ordem judicial, aviso ao consumidor exigido por lei ou outro{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href={PERMITTED_USE_PATH}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  document that cannot be signed electronically
+                  documento que não pode ser assinado eletronicamente
                 </a>
                 .
               </span>
@@ -775,14 +763,14 @@ function SendConfirmationDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton
               disabled={!isPermittedUseConfirmed}
               loading={isSending}
               onClick={onConfirm}
             >
-              {isSending ? "Sending..." : "Send now"}
+              {isSending ? "Enviando..." : "Enviar agora"}
             </ShellButton>
           </div>
         </div>
@@ -795,8 +783,8 @@ function formatSignerFieldSummary(fields: readonly ReviewFieldSummaryLabel[]) {
   const fieldCount = fields.length;
 
   if (fieldCount === 0) {
-    return "No fields placed yet (0 fields)";
+    return "Nenhum campo posicionado ainda (0 campos)";
   }
 
-  return `(${fieldCount} field${fieldCount === 1 ? "" : "s"})`;
+  return `(${fieldCount} campo${fieldCount === 1 ? "" : "s"})`;
 }

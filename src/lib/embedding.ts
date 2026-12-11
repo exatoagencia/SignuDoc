@@ -102,7 +102,7 @@ async function requireAdmin(actor: Actor, tx: DbExecutor) {
   );
 
   if (row?.role !== "admin") {
-    throw new EmbeddingError("Only an administrator can do this.", 403);
+    throw new EmbeddingError("Só um administrador pode fazer isto.", 403);
   }
 }
 
@@ -115,7 +115,7 @@ export async function addEmbedOrigin(
 
   if (!origin) {
     throw new EmbeddingError(
-      "Enter one site as https:// and its address, such as https://app.example.com, with no path.",
+      "Informe um site como https:// mais o endereço, por exemplo https://app.exemplo.com.br, sem caminho.",
       400,
     );
   }
@@ -136,7 +136,7 @@ export async function addEmbedOrigin(
 
     if ((count?.count ?? 0) >= MAX_EMBED_ORIGINS) {
       throw new EmbeddingError(
-        `Up to ${String(MAX_EMBED_ORIGINS)} sites can be allowed. Remove one first.`,
+        `Até ${String(MAX_EMBED_ORIGINS)} sites podem ser permitidos. Remova um primeiro.`,
         409,
       );
     }
@@ -182,7 +182,7 @@ export async function removeEmbedOrigin(
     );
 
     if ((removed.rowCount ?? 0) === 0) {
-      throw new EmbeddingError("That site is not on the list.", 404);
+      throw new EmbeddingError("Esse site não está na lista.", 404);
     }
 
     // Links already made for the site stop working at once, opened or
@@ -304,7 +304,7 @@ export async function issueEmbedLink(
       (envelope.expiresAt !== null && envelope.expiresAt <= now)
     ) {
       throw new EmbeddingError(
-        "This envelope is not out for signature any more.",
+        "Este envelope não está mais em assinatura.",
         409,
       );
     }
@@ -320,14 +320,14 @@ export async function issueEmbedLink(
     );
 
     if (!signer) {
-      throw new EmbeddingError("Signer not found.", 404);
+      throw new EmbeddingError("Signatário não encontrado.", 404);
     }
 
     if (signer.status !== "notified") {
       throw new EmbeddingError(
         signer.status === "pending"
-          ? "It is not this signer's turn yet."
-          : "This signer has already finished.",
+          ? "Ainda não é a vez deste signatário."
+          : "Este signatário já concluiu.",
         409,
       );
     }

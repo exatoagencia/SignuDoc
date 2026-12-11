@@ -33,14 +33,14 @@ test("a small date box still shows its label and its date", async ({
   await test.step("the sender shrinks a date box and still sees its label", async () => {
     await signInAsAdministrator(page);
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("Small date box");
+    await page.getByLabel("Título do envelope").fill("Small date box");
     await page
-      .getByLabel("Upload PDF")
+      .getByLabel("Enviar PDF")
       .setInputFiles(await writeSamplePdf(testInfo.outputPath("small.pdf")));
     await page.getByRole("button", { name: "Next ->" }).click();
     await page.getByLabel("Signer 1 name").fill("Sam Small");
     await page.getByLabel("Signer 1 email").fill(SIGNER_EMAIL);
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
 
     await page.getByRole("button", { exact: true, name: "Signature" }).click();
@@ -74,15 +74,15 @@ test("a small date box still shows its label and its date", async ({
     await expect(page.getByRole("status")).toHaveText("Saved");
     await expect(dateField.getByText("Date", { exact: true })).toBeVisible();
 
-    await page.getByRole("button", { name: "Next →" }).click();
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
   });
 
@@ -98,14 +98,14 @@ test("a small date box still shows its label and its date", async ({
 
     await signerPage.goto(extractLink(invitation.text, "/sign/"));
 
-    const consent = signerPage.getByRole("dialog", { name: "Before you sign" });
+    const consent = signerPage.getByRole("dialog", { name: "Antes de assinar" });
 
     await consent
       .getByRole("checkbox", {
-        name: "I agree to use electronic records and signatures",
+        name: "Concordo em usar registros e assinaturas eletrônicas",
       })
       .check();
-    await consent.getByRole("button", { name: "Agree and continue" }).click();
+    await consent.getByRole("button", { name: "Concordar e continuar" }).click();
 
     const date = signerPage
       .locator("[data-signing-field] p")
@@ -136,14 +136,14 @@ async function openInvitation(browser: Browser, email: string) {
 
   await signerPage.goto(extractLink(invitation.text, "/sign/"));
 
-  const consent = signerPage.getByRole("dialog", { name: "Before you sign" });
+  const consent = signerPage.getByRole("dialog", { name: "Antes de assinar" });
 
   await consent
     .getByRole("checkbox", {
-      name: "I agree to use electronic records and signatures",
+      name: "Concordo em usar registros e assinaturas eletrônicas",
     })
     .check();
-  await consent.getByRole("button", { name: "Agree and continue" }).click();
+  await consent.getByRole("button", { name: "Concordar e continuar" }).click();
   await expect(consent).toBeHidden();
 
   return { context, signerPage };
@@ -162,17 +162,17 @@ test("a long Japanese name fits its box, and a later signer sees an earlier type
   await test.step("the sender places a name and a signature for each signer", async () => {
     await signInAsAdministrator(page);
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("Wide name");
+    await page.getByLabel("Título do envelope").fill("Wide name");
     await page
-      .getByLabel("Upload PDF")
+      .getByLabel("Enviar PDF")
       .setInputFiles(await writeSamplePdf(testInfo.outputPath("wide.pdf")));
     await page.getByRole("button", { name: "Next ->" }).click();
     await page.getByLabel("Signer 1 name").fill(LONG_JAPANESE_NAME);
     await page.getByLabel("Signer 1 email").fill(firstEmail);
-    await page.getByRole("button", { name: "+ Add another signer" }).click();
+    await page.getByRole("button", { name: "+ Adicionar outro signatário" }).click();
     await page.getByLabel("Signer 2 name").fill(second.name);
     await page.getByLabel("Signer 2 email").fill(second.email);
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
 
     const place = async (tool: string, signer: string, y: number) => {
@@ -198,15 +198,15 @@ test("a long Japanese name fits its box, and a later signer sees an earlier type
     await place("Signature", LONG_JAPANESE_NAME, 0.2);
     await place("Name", LONG_JAPANESE_NAME, 0.3);
     await place("Signature", second.name, 0.5);
-    await page.getByRole("button", { name: "Next →" }).click();
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
   });
 
@@ -229,16 +229,16 @@ test("a long Japanese name fits its box, and a later signer sees an earlier type
       .getByRole("button", { exact: true, name: "Signature" })
       .click();
     const dialog = signerPage.getByRole("dialog", {
-      name: "Add your signature",
+      name: "Adicione sua assinatura",
     });
 
     // Short, so its box has room on both sides.
-    await dialog.getByLabel("Type signature").fill("Hanako");
-    await dialog.getByRole("button", { name: "Apply signature" }).click();
+    await dialog.getByLabel("Digitar assinatura").fill("Hanako");
+    await dialog.getByRole("button", { name: "Aplicar assinatura" }).click();
     await signerPage.getByRole("button", { name: "Finish" }).click();
     await signerPage
-      .getByRole("dialog", { name: "Finish signing?" })
-      .getByRole("button", { name: "Finish signing" })
+      .getByRole("dialog", { name: "Concluir a assinatura?" })
+      .getByRole("button", { name: "Concluir assinatura" })
       .click();
     await expect(signerPage).toHaveURL(/\/sign\/[^/]+\/done/);
     await context.close();

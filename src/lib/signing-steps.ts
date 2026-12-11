@@ -53,7 +53,7 @@ export function normalizeSigningSteps(
 
   if (given.length !== requested.length) {
     throw new SigningStepError(
-      "Give every signer a step in the signing order, or none of them.",
+      "Dê uma etapa na ordem de assinatura a todos os signatários, ou a nenhum.",
     );
   }
 
@@ -63,12 +63,12 @@ export function normalizeSigningSteps(
 
   for (const step of given) {
     if (!Number.isInteger(step) || step < 1) {
-      throw new SigningStepError("Steps in the signing order start at 1.");
+      throw new SigningStepError("As etapas da ordem de assinatura começam em 1.");
     }
 
     if (previous !== null && step < previous) {
       throw new SigningStepError(
-        "List the signers in signing order: a later step cannot come before an earlier one.",
+        "Liste os signatários na ordem de assinatura: uma etapa posterior não pode vir antes de uma anterior.",
       );
     }
 
@@ -267,9 +267,9 @@ export function describeSigningOrderCount(
     (person) => person.role === "approver",
   ).length;
   const signerCount = people.length - approverCount;
-  const signers = `${String(signerCount)} ${signerCount === 1 ? "signer" : "signers"}`;
+  const signers = `${String(signerCount)} ${signerCount === 1 ? "signatário" : "signatários"}`;
 
   return approverCount > 0
-    ? `${signers} · ${String(approverCount)} ${approverCount === 1 ? "approver" : "approvers"}`
+    ? `${signers} · ${String(approverCount)} ${approverCount === 1 ? "aprovador" : "aprovadores"}`
     : signers;
 }

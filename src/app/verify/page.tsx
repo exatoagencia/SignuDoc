@@ -5,30 +5,24 @@ import { VerifyForm } from "@/components/verify/verify-form";
 
 export const metadata: Metadata = {
   description:
-    "Check that a signed PDF or audit certificate is exactly the file this site produced.",
-  title: "Verify a document",
+    "Confira se um PDF assinado ou um certificado de auditoria é exatamente o arquivo que este site gerou.",
+  title: "Verificar um documento",
 };
 
 export default function VerifyPage() {
   return (
     <PublicDocumentShell
-      description="Check that a signed PDF or audit certificate is exactly the file this site produced when signing finished. Any change to the file, however small, gives a different fingerprint."
-      title="Verify a document"
+      description="Confira se um PDF assinado ou um certificado de auditoria é exatamente o arquivo que este site gerou ao final da assinatura. Qualquer alteração no arquivo, por menor que seja, gera uma impressão digital diferente."
+      title="Verificar um documento"
     >
       <div className="mx-auto w-full max-w-[52rem] space-y-8">
         <VerifyForm />
         <section className="space-y-3">
           <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-            Checking the seal in a PDF reader
+            Conferindo o selo em um leitor de PDF
           </h2>
           <p>
-            Finished documents and certificates also carry a digital seal. Open
-            the file in Adobe Acrobat Reader or another PDF reader and look at
-            its signature panel. The reader says whether the document has been
-            changed since it was sealed. Unless the organization has installed a
-            certificate from a certificate authority, the reader will also say
-            the signer&apos;s identity is unknown; that is expected and does not
-            affect the check for changes.
+            Documentos finalizados e certificados também trazem um selo digital. Abra o arquivo no Adobe Acrobat Reader ou em outro leitor de PDF e veja o painel de assinaturas. O leitor informa se o documento foi alterado depois de selado. A menos que a organização tenha instalado um certificado de uma autoridade certificadora, o leitor também dirá que a identidade do signatário é desconhecida; isso é esperado e não afeta a verificação de alterações.
           </p>
         </section>
       </div>

@@ -96,13 +96,13 @@ test("a heading needs words under it, and the text has a length limit", () => {
 
   assert.match(
     validateCustomDisclosure("## Heading only") ?? "",
-    /under each heading/,
+    /abaixo de cada título/,
   );
   assert.match(
     validateCustomDisclosure("Fine.\n\n## Heading only") ?? "",
-    /under each heading/,
+    /abaixo de cada título/,
   );
-  assert.match(validateCustomDisclosure("## \nWords.") ?? "", /under each/);
+  assert.match(validateCustomDisclosure("## \nWords.") ?? "", /abaixo de cada/);
 
   assert.equal(
     validateCustomDisclosure("a".repeat(DISCLOSURE_MAX_LENGTH)),
@@ -110,7 +110,7 @@ test("a heading needs words under it, and the text has a length limit", () => {
   );
   assert.match(
     validateCustomDisclosure("a".repeat(DISCLOSURE_MAX_LENGTH + 1)) ?? "",
-    /characters or fewer/,
+    /caracteres/,
   );
 });
 

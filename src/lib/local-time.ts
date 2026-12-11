@@ -48,7 +48,7 @@ function formatterFor(
   let formatter = formatters.get(key);
 
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat("en-US", {
+    formatter = new Intl.DateTimeFormat("pt-BR", {
       ...FORMAT_OPTIONS[format],
       timeZone,
     });

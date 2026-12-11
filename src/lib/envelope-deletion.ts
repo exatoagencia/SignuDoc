@@ -94,21 +94,21 @@ function formatDay(timestamp: number): string {
 
 function parseReason(reason: unknown, part11: boolean): string | null {
   if (reason !== undefined && reason !== null && typeof reason !== "string") {
-    throw new EnvelopeMutationError("The reason must be text.", 400);
+    throw new EnvelopeMutationError("O motivo deve ser um texto.", 400);
   }
 
   const trimmed = typeof reason === "string" ? reason.trim() : "";
 
   if (trimmed.length > ENVELOPE_DELETION_REASON_MAX_LENGTH) {
     throw new EnvelopeMutationError(
-      `Keep the reason under ${String(ENVELOPE_DELETION_REASON_MAX_LENGTH)} characters.`,
+      `Use menos de ${String(ENVELOPE_DELETION_REASON_MAX_LENGTH)} caracteres no motivo.`,
       400,
     );
   }
 
   if (part11 && trimmed.length === 0) {
     throw new EnvelopeMutationError(
-      "Give a reason for deleting this Part 11 record.",
+      "Informe um motivo para excluir este registro Parte 11.",
       400,
     );
   }
@@ -199,7 +199,7 @@ async function lockFinishedEnvelope(
   if (envelope.ownerUserId !== located.ownerUserId) {
     // Handed to another administrator in the moment between.
     throw new EnvelopeMutationError(
-      "This envelope just moved to another account. Reload the page and try again.",
+      "Este envelope acabou de passar para outra conta. Recarregue a página e tente de novo.",
       409,
     );
   }
@@ -207,15 +207,15 @@ async function lockFinishedEnvelope(
   if (!(FINISHED_STATUSES as readonly string[]).includes(envelope.status)) {
     throw new EnvelopeMutationError(
       envelope.status === "sent"
-        ? "This envelope is still out for signature. Void it first."
-        : "Only finished envelopes can be deleted this way.",
+        ? "Este envelope ainda está em assinatura. Anule-o primeiro."
+        : "Só envelopes finalizados podem ser excluídos desta forma.",
       409,
     );
   }
 
   if (!actorIsAdmin) {
     throw new EnvelopeMutationError(
-      "Only an administrator can delete a finished envelope.",
+      "Só um administrador pode excluir um envelope finalizado.",
       403,
     );
   }
@@ -275,7 +275,7 @@ type NoticeTarget = {
 };
 
 function greeting(target: NoticeTarget): string {
-  return `Hello ${target.ownerName?.trim() || target.ownerEmail},`;
+  return `Olá, ${target.ownerName?.trim() || target.ownerEmail},`;
 }
 
 /**
@@ -303,14 +303,14 @@ async function sendDeletionNotice(
 
   await emailService.send(
     {
-      subject: `"${target.title}" will be deleted on ${formatDay(deleteOn)}`,
+      subject: `"${target.title}" será excluído em ${formatDay(deleteOn)}`,
       template: "deletion_notice",
       textBody: [
         greeting(target),
         "",
-        `An administrator of your organization (${target.requestedByEmail}) has scheduled "${target.title}" and its audit trail to be deleted on or after ${formatDay(deleteOn)}.`,
+        `Um administrador da sua organização (${target.requestedByEmail}) agendou a exclusão de "${target.title}" e da trilha de auditoria para ${formatDay(deleteOn)} ou depois.`,
         "",
-        `Download ${describeFilesToKeep(target.envelopeStatus)} before then if you need to keep ${keepPronoun(target.envelopeStatus)}. If this is a mistake, ask an administrator: they can cancel it until that day.`,
+        `Baixe ${describeFilesToKeep(target.envelopeStatus)} antes disso se precisar ${keepPronoun(target.envelopeStatus)}. Se for um engano, fale com um administrador: ele pode cancelar até esse dia.`,
         ...(link ? ["", link] : []),
       ].join("\n"),
       to: target.ownerEmail,
@@ -343,12 +343,12 @@ async function sendCancellationNotice(
 
   await emailService.send(
     {
-      subject: `"${target.title}" will not be deleted`,
+      subject: `"${target.title}" não será excluído`,
       template: "deletion_notice",
       textBody: [
         greeting(target),
         "",
-        `An administrator of your organization (${target.cancelledByEmail}) has cancelled the deletion of "${target.title}". It stays as it is.`,
+        `Um administrador da sua organização (${target.cancelledByEmail}) cancelou a exclusão de "${target.title}". Ele continua como está.`,
         ...(link ? ["", link] : []),
       ].join("\n"),
       to: target.ownerEmail,
@@ -435,7 +435,7 @@ export async function scheduleEnvelopeDeletion(
 
     if (inserted.rowCount !== 1) {
       throw new EnvelopeMutationError(
-        "This envelope is already scheduled to be deleted.",
+        "Este envelope já está agendado para exclusão.",
         409,
       );
     }
@@ -548,7 +548,7 @@ export async function cancelEnvelopeDeletion(
 
     if (!schedule) {
       throw new EnvelopeMutationError(
-        "This envelope is not scheduled to be deleted.",
+        "Este envelope não está agendado para exclusão.",
         409,
       );
     }

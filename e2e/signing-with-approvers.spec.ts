@@ -21,18 +21,18 @@ test("an approver approves after the signer, and that finishes the envelope", as
     const pdfPath = await writeSamplePdf(testInfo.outputPath("approval.pdf"));
 
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("Needs an approval");
-    await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+    await page.getByLabel("Título do envelope").fill("Needs an approval");
+    await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
     await page.getByRole("button", { name: "Next ->" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
     await page.getByLabel("Signer 1 name").fill(SIGNER.name);
     await page.getByLabel("Signer 1 email").fill(SIGNER.email);
-    await page.getByRole("button", { name: "+ Add another signer" }).click();
+    await page.getByRole("button", { name: "+ Adicionar outro signatário" }).click();
     await page.getByLabel("Signer 2 name").fill(APPROVER.name);
     await page.getByLabel("Signer 2 email").fill(APPROVER.email);
     await page.getByLabel("Signer 2 role").selectOption("approver");
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
 
     // Only the signer gets fields; the approver is not offered.
@@ -51,12 +51,12 @@ test("an approver approves after the signer, and that finishes the envelope", as
       position: { x: box!.width * 0.3, y: box!.height * 0.3 },
     });
     await expect(page.getByRole("status")).toHaveText("Saved");
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/review$/);
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await expect(confirmation).toContainText(
@@ -66,7 +66,7 @@ test("an approver approves after the signer, and that finishes the envelope", as
       "The first person (Sam Signer) will be notified immediately.",
     );
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
   });
 
@@ -82,26 +82,26 @@ test("an approver approves after the signer, and that finishes the envelope", as
 
     await signerPage.goto(extractLink(invitation.text, "/sign/"));
 
-    const consent = signerPage.getByRole("dialog", { name: "Before you sign" });
+    const consent = signerPage.getByRole("dialog", { name: "Antes de assinar" });
 
     await consent
       .getByRole("checkbox", {
-        name: "I agree to use electronic records and signatures",
+        name: "Concordo em usar registros e assinaturas eletrônicas",
       })
       .check();
-    await consent.getByRole("button", { name: "Agree and continue" }).click();
+    await consent.getByRole("button", { name: "Concordar e continuar" }).click();
     await expect(consent).toBeHidden();
     await signerPage
       .getByRole("button", { exact: true, name: "Signature" })
       .click();
     await signerPage
-      .getByRole("dialog", { name: "Add your signature" })
-      .getByRole("button", { name: "Apply signature" })
+      .getByRole("dialog", { name: "Adicione sua assinatura" })
+      .getByRole("button", { name: "Aplicar assinatura" })
       .click();
     await signerPage.getByRole("button", { name: "Finish" }).click();
     await signerPage
-      .getByRole("dialog", { name: "Finish signing?" })
-      .getByRole("button", { name: "Finish signing" })
+      .getByRole("dialog", { name: "Concluir a assinatura?" })
+      .getByRole("button", { name: "Concluir assinatura" })
       .click();
     await expect(signerPage).toHaveURL(/\/sign\/[^/]+\/done/);
     await context.close();
@@ -120,21 +120,21 @@ test("an approver approves after the signer, and that finishes the envelope", as
     await approverPage.goto(extractLink(invitation.text, "/sign/"));
 
     const consent = approverPage.getByRole("dialog", {
-      name: "Before you approve",
+      name: "Antes de aprovar",
     });
 
     await consent
       .getByRole("checkbox", {
-        name: "I agree to use electronic records and signatures",
+        name: "Concordo em usar registros e assinaturas eletrônicas",
       })
       .check();
-    await consent.getByRole("button", { name: "Agree and continue" }).click();
+    await consent.getByRole("button", { name: "Concordar e continuar" }).click();
     await expect(consent).toBeHidden();
     await approverPage
       .getByRole("button", { exact: true, name: "Approve" })
       .click();
     await approverPage
-      .getByRole("dialog", { name: "Approve this document?" })
+      .getByRole("dialog", { name: "Aprovar este documento?" })
       .getByRole("button", { exact: true, name: "Approve" })
       .click();
     await expect(approverPage).toHaveURL(/\/sign\/[^/]+\/done/);

@@ -87,7 +87,7 @@ test("describeSsoError explains pending local email confirmation for account_not
 
     assert.notEqual(
       withPasswordsOn,
-      "Single sign-on did not finish. Please try again.",
+      "O login único não terminou. Tente novamente.",
     );
     assert.match(withPasswordsOn, /email address must be confirmed/i);
     assert.match(withPasswordsOn, /verification email/i);
@@ -111,29 +111,29 @@ test("describeSsoError explains pending local email confirmation for account_not
 });
 
 test("describeSsoError keeps cancellation, policy, and fallback messages accurate", () => {
-  assert.equal(describeSsoError("access_denied"), "Sign-in was cancelled.");
+  assert.equal(describeSsoError("access_denied"), "O login foi cancelado.");
   assert.match(
     describeSsoError("signup_closed"),
-    /sign-up rule does not let it make one/,
+    /regra de cadastro deste site não permite criar uma/,
   );
   assert.match(
     describeSsoError("signup_domain_not_allowed"),
-    /sign-up rule does not let it make one/,
+    /regra de cadastro deste site não permite criar uma/,
   );
   assert.match(
     describeSsoError("email_not_found"),
-    /did not share an email address/,
+    /não informou um endereço de e-mail/,
   );
   assert.match(
     describeSsoError("account_already_linked_to_different_user"),
-    /already tied to a different account/,
+    /já está ligado a outra conta/,
   );
   assert.equal(
     describeSsoError("unknown_error"),
-    "Single sign-on did not finish. Please try again.",
+    "O login único não terminou. Tente novamente.",
   );
   assert.equal(
     describeSsoError(""),
-    "Single sign-on did not finish. Please try again.",
+    "O login único não terminou. Tente novamente.",
   );
 });

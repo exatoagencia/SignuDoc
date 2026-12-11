@@ -527,7 +527,7 @@ test("a bad row is skipped while the rest send", async () => {
     result.rows.map((row) => [row.status, row.reason, Boolean(row.envelopeId)]),
     [
       ["sent", null, true],
-      ["skipped", "Enter a valid email address.", false],
+      ["skipped", "Digite um endereço de e-mail válido.", false],
       ["sent", null, true],
     ],
   );
@@ -1400,7 +1400,7 @@ test("an unexpected row failure is logged and kept for the sender", async () => 
     );
 
     assert.equal(result.rows[0]?.status, "failed");
-    assert.equal(result.rows[0]?.reason, "Unable to send this envelope.");
+    assert.equal(result.rows[0]?.reason, "Não foi possível enviar este envelope.");
     assert.equal(
       errors.some((entry) =>
         JSON.stringify(entry).includes("template_bulk_send_row_failure"),

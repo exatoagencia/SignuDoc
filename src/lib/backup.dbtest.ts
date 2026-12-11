@@ -219,7 +219,7 @@ test("a restore ends the sessions, codes and signing links the backup holds", as
   await database.query(
     `
       insert into verification (id, identifier, value, "expiresAt")
-      values ($1, 'reset-password:abc', $2, now() + interval '1 hour')
+      values ($1, 'reset-password:abc', $2, now() + interval '1 hora')
     `,
     [randomUUID(), userId],
   );

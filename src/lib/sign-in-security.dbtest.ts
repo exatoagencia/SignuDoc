@@ -254,7 +254,7 @@ test("a password reset is recorded, with where it came from", async () => {
 
   // The token the emailed reset link carries, as Better Auth stores it.
   await database.query(
-    `insert into verification (id, identifier, value, "expiresAt") values ($1, $2, $3, now() + interval '1 hour')`,
+    `insert into verification (id, identifier, value, "expiresAt") values ($1, $2, $3, now() + interval '1 hora')`,
     [randomUUID(), `reset-password:${token}`, userId],
   );
 

@@ -5,11 +5,11 @@
  */
 export function describeFilesToKeep(envelopeStatus: string): string {
   return envelopeStatus === "completed"
-    ? "the signed PDF and the certificate"
-    : "the certificate";
+    ? "o PDF assinado e o certificado"
+    : "o certificado";
 }
 
-/** "them" for the two files of a completed envelope, "it" for one. */
-export function keepPronoun(envelopeStatus: string): "it" | "them" {
-  return envelopeStatus === "completed" ? "them" : "it";
+/** "guardá-los" para os dois arquivos de um envelope concluído, "guardá-lo" para um. */
+export function keepPronoun(envelopeStatus: string): "guardá-lo" | "guardá-los" {
+  return envelopeStatus === "completed" ? "guardá-los" : "guardá-lo";
 }

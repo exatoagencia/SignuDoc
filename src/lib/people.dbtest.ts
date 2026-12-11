@@ -129,7 +129,7 @@ async function closeAccount(userId: string) {
 /** Makes this account the one that has been here longest. */
 async function makeLongestStanding(userId: string) {
   await database.query(
-    `update public."user" set "createdAt" = now() - interval '1 day' where id = $1`,
+    `update public."user" set "createdAt" = now() - interval '1 dia' where id = $1`,
     [userId],
   );
 }

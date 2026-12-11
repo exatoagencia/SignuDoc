@@ -14,8 +14,8 @@ import { resolveSignerPrivacyPage } from "@/lib/signer-privacy";
 import { isHostedMode } from "@/lib/utils/env";
 
 export const metadata: Metadata = {
-  description: "How your information is used when you sign a document here.",
-  title: "Privacy notice for signers",
+  description: "Como suas informações são usadas quando você assina um documento aqui.",
+  title: "Aviso de privacidade para signatários",
 };
 
 async function loadSignerPrivacySettings(): Promise<ResolvedSettings> {
@@ -53,82 +53,73 @@ export default async function SignerPrivacyPage() {
     <PublicDocumentShell
       description={notice.description}
       lastUpdated="2026-11-13"
-      title="Privacy notice for signers"
+      title="Aviso de privacidade para signatários"
     >
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who is responsible
+          Quem é o responsável
         </h2>
         <p>
-          {notice.organizationSubject} is responsible for your information (the
-          &ldquo;controller&rdquo;).{" "}
+          {notice.organizationSubject} é responsável pelas suas informações (o &ldquo;controlador&rdquo;).{" "}
           {notice.contact ? (
             <>
-              Contact them at{" "}
+              Fale com eles em{" "}
               <a className="underline" href={notice.contact.href}>
                 {notice.contact.address}
               </a>
               .
             </>
           ) : (
-            "Contact them through the person who sent you the document."
+            "Fale com eles por meio da pessoa que enviou o documento a você."
           )}
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          What is collected
+          O que é coletado
         </h2>
         <ul className="list-disc space-y-2 pl-6">
-          <li>Your name and email address, given by the sender.</li>
+          <li>Seu nome e endereço de e-mail, informados pelo remetente.</li>
           <li>
-            What you enter: your signature or initials (typed or drawn), dates,
-            text and checkboxes, or your reason for declining.
+            O que você preenche: sua assinatura ou rubrica (digitada ou desenhada), datas, textos e caixas de seleção, ou o motivo da recusa.
           </li>
           <li>
-            Evidence of signing: when you opened, agreed and signed, your IP
-            address, your browser&apos;s description of itself, and the checks
-            you passed (such as an emailed code).
+            Provas da assinatura: quando você abriu, concordou e assinou, seu endereço IP, a identificação do seu navegador e as verificações pelas quais passou (como um código enviado por e-mail).
           </li>
-          <li>Records of the emails sent to you about the document.</li>
+          <li>Registros dos e-mails enviados a você sobre o documento.</li>
         </ul>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Why, and on what basis
+          Por que e com que base
         </h2>
         <p>
-          To let you review and sign the document, to deliver copies, and to
-          keep evidence of who signed what and when. The basis is taking steps
-          for or performing a contract you are part of (GDPR Article 6(1)(b)),
-          the organization&apos;s legitimate interest in being able to prove the
-          agreement (Article 6(1)(f)), and any legal duty to keep records
-          (Article 6(1)(c)).
+          Para que você possa revisar e assinar o documento, receber cópias, e para guardar a prova de quem assinou o quê e quando. A base é a execução de um contrato do qual você faz parte, ou de passos preparatórios para ele (Art. 6(1)(b) do GDPR; Art. 7, V da LGPD), o interesse legítimo da organização em poder provar o acordo (Art. 6(1)(f) do GDPR; Art. 7, IX da LGPD) e qualquer obrigação legal de guardar registros (Art. 6(1)(c) do GDPR; Art. 7, II da LGPD).
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who else handles it
+          Quem mais trata seus dados
         </h2>
         <p>{notice.processors}</p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          How long it is kept
+          Por quanto tempo são guardados
         </h2>
         <p>
-          {notice.retention} Unsent drafts are deleted after{" "}
-          {String(STALE_DRAFT_RETENTION_DAYS)} days without changes.
+          {notice.retention} Rascunhos não enviados são excluídos após{" "}
+          {String(STALE_DRAFT_RETENTION_DAYS)} dias sem alterações.
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Your rights
+          Seus direitos
         </h2>
         <p>{notice.rights}</p>
       </section>

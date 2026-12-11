@@ -105,7 +105,7 @@ function createElement(
 test("Backspace and Delete do not delete the selected field from Field settings controls", () => {
   const body = createElement("body");
   const fieldSettings = createElement("section", {
-    attributes: { "aria-label": "Field settings", role: "region" },
+    attributes: { "aria-label": "Configurações do campo", role: "region" },
     parent: body,
   });
   const requiredButton = createElement("button", {

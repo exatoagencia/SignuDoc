@@ -224,7 +224,7 @@ function describeFailure(result: WebhookPostResult): string {
 
   const body = result.body.trim();
 
-  return `Answered ${String(result.status)}${body ? `: ${body}` : ""}`;
+  return `Respondeu ${String(result.status)}${body ? `: ${body}` : ""}`;
 }
 
 async function recordOutcome(
@@ -315,7 +315,7 @@ async function sendOne(
     await recordOutcome(
       database,
       delivery,
-      { kind: "dropped", reason: "The change it reported was undone." },
+      { kind: "dropped", reason: "A mudança relatada foi desfeita." },
       nowInSeconds(),
     );
     return "dropped";
@@ -325,7 +325,7 @@ async function sendOne(
     await recordOutcome(
       database,
       delivery,
-      { kind: "dropped", reason: "The envelope was deleted." },
+      { kind: "dropped", reason: "O envelope foi excluído." },
       nowInSeconds(),
     );
     return "dropped";
@@ -338,7 +338,7 @@ async function sendOne(
       await recordOutcome(
         database,
         delivery,
-        { kind: "dropped", reason: "The envelope was deleted." },
+        { kind: "dropped", reason: "O envelope foi excluído." },
         nowInSeconds(),
       );
       return "dropped";
@@ -371,7 +371,7 @@ async function sendOne(
       delivery,
       {
         error:
-          "The signing secret can no longer be read (the auth secret changed). Rotate the endpoint's secret in Settings.",
+          "O segredo de assinatura não pode mais ser lido (o segredo de autenticação mudou). Troque o segredo do endpoint em Configurações.",
         kind: "failed",
         status: null,
       },
@@ -563,7 +563,7 @@ export async function sendTestWebhook(
   const now = nowInSeconds();
   const id = `msg_${randomUUID().replaceAll("-", "")}`;
   const payload: WebhookPayload = {
-    data: { message: "A test event from SignuDoc. No envelope changed." },
+    data: { message: "Um evento de teste do SignuDoc. Nenhum envelope mudou." },
     timestamp: new Date(now * 1000).toISOString(),
     type: WEBHOOK_TEST_EVENT,
   };
@@ -626,7 +626,7 @@ export async function sendTestWebhook(
   return (
     row ?? {
       id,
-      lastError: "Not sent.",
+      lastError: "Não enviado.",
       lastStatusCode: null,
       status: "failed",
     }

@@ -32,7 +32,7 @@ type PersonErrors = {
   name?: string;
 };
 
-const genericError = "Something went wrong. Please try again.";
+const genericError = "Algo deu errado. Tente novamente.";
 
 function findErrors(
   people: readonly Person[],
@@ -79,7 +79,7 @@ function findErrors(
     } else if ((personCounts.get(signerIdentityKey(person)) ?? 0) > 1) {
       errors.email = duplicateSignerEmailMessage;
     } else if (email.length > 0 && sameStepIndex >= 0) {
-      errors.email = `${roles[sameStepIndex]?.name ?? "Another signer"} has this address too and signs at the same time. People who share an address sign one after the other, so use a different address here.`;
+      errors.email = `${roles[sameStepIndex]?.name ?? "Outro signatário"} também usa este endereço e assina ao mesmo tempo. Pessoas que compartilham um endereço assinam uma depois da outra, então use outro endereço aqui.`;
     }
 
     return errors;
@@ -102,14 +102,14 @@ export function UseTemplateShell({
   if (!template) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Use a template" />
+        <PageHeader title="Usar um modelo" />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
+          action={{ href: "/templates", label: "Voltar para modelos" }}
           description={
             errorMessage ??
-            "We couldn't load this template. Try again in a moment."
+            "Não foi possível carregar este modelo. Tente de novo em instantes."
           }
-          title="This template can't be used"
+          title="Este modelo não pode ser usado"
           tone="error"
         />
       </div>
@@ -118,7 +118,7 @@ export function UseTemplateShell({
 
   const errors = findErrors(people, template.roles);
   const titleError =
-    title.trim().length === 0 ? "Give the envelope a title" : undefined;
+    title.trim().length === 0 ? "Dê um título ao envelope" : undefined;
   const canSubmit =
     !titleError && errors.every((error) => !error.name && !error.email);
 
@@ -171,7 +171,7 @@ export function UseTemplateShell({
     <div className="space-y-5">
       <PageHeader
         description={`${template.name} · ${template.pageCountLabel} · ${template.fieldCountLabel}`}
-        title="Use a template"
+        title="Usar um modelo"
       />
 
       <form
@@ -183,7 +183,7 @@ export function UseTemplateShell({
       >
         <label className="grid max-w-xl gap-1.5">
           <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Envelope title
+            Título do envelope
           </span>
           <input
             aria-invalid={showErrors && titleError ? true : undefined}
@@ -210,11 +210,10 @@ export function UseTemplateShell({
         <div className="space-y-3">
           <div className="space-y-1">
             <h2 className="text-lg font-extrabold text-(--fg)">
-              Who is signing this time?
+              Quem vai assinar desta vez?
             </h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              They receive the document in this order. The fields are already
-              placed for each of them.
+              Eles recebem o documento nesta ordem. Os campos já estão posicionados para cada um.
             </p>
           </div>
 
@@ -245,20 +244,20 @@ export function UseTemplateShell({
                   role.step !== undefined &&
                   template.roles[index - 1]?.step === role.step ? (
                     <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Signs at the same time as{" "}
+                      Assina ao mesmo tempo que{" "}
                       {template.roles[index - 1]?.name}.
                     </p>
                   ) : null}
                   {role.kind === "approver" ? (
                     <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Approves or rejects the document, with no fields.
+                      Aprova ou rejeita o documento, sem campos.
                     </p>
                   ) : null}
 
                   <div className="mt-3 grid gap-x-4 gap-y-3 md:grid-cols-2">
                     <label className="grid auto-rows-min gap-1.5">
                       <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Name
+                        Nome
                       </span>
                       <input
                         aria-invalid={nameError ? true : undefined}
@@ -269,7 +268,7 @@ export function UseTemplateShell({
                         onChange={(event) =>
                           updatePerson(index, { name: event.target.value })
                         }
-                        placeholder="Jane Smith"
+                        placeholder="Maria Silva"
                         type="text"
                         value={person.name}
                       />
@@ -285,7 +284,7 @@ export function UseTemplateShell({
 
                     <label className="grid auto-rows-min gap-1.5">
                       <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Email
+                        E-mail
                       </span>
                       <input
                         aria-invalid={emailError ? true : undefined}
@@ -317,9 +316,7 @@ export function UseTemplateShell({
         </div>
 
         <p className="text-sm leading-6 text-(--secondary)">
-          Nothing is sent yet. You will see the review step next, where you can
-          still change the fields, add people who get a copy, or add an extra
-          check before signing.
+          Nada foi enviado ainda. A seguir vem a revisão, onde você ainda pode mudar os campos, adicionar pessoas que recebem cópia ou uma verificação extra antes de assinar.
         </p>
 
         {submitError ? (
@@ -334,10 +331,10 @@ export function UseTemplateShell({
             href="/templates"
             variant="secondary"
           >
-            Cancel
+            Cancelar
           </ShellButton>
           <ShellButton loading={isSubmitting} type="submit">
-            {isSubmitting ? "Creating..." : "Create draft"}
+            {isSubmitting ? "Criando..." : "Criar rascunho"}
           </ShellButton>
         </div>
       </form>

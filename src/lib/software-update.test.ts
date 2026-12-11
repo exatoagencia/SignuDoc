@@ -167,7 +167,7 @@ test("failures are reported, not thrown, and retried sooner", async () => {
   });
 
   assert.equal(result.ok, false);
-  assert.match(!result.ok ? result.error : "", /limiting/);
+  assert.match(!result.ok ? result.error : "", /limitando/);
 
   now += 6 * 60 * 1000;
   const offline = fakeFetch(() => {
@@ -180,7 +180,7 @@ test("failures are reported, not thrown, and retried sooner", async () => {
   });
 
   assert.equal(offline.calls(), 1);
-  assert.match(!later.ok ? later.error : "", /could not be reached/);
+  assert.match(!later.ok ? later.error : "", /Não foi possível acessar o GitHub/);
 
   const none = fakeFetch(() => new Response("{}", { status: 404 }));
 
@@ -190,5 +190,5 @@ test("failures are reported, not thrown, and retried sooner", async () => {
     fetchImpl: none.impl,
   });
 
-  assert.match(!missing.ok ? missing.error : "", /no published release/);
+  assert.match(!missing.ok ? missing.error : "", /não tem versão publicada/);
 });

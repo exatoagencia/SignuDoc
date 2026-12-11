@@ -41,24 +41,24 @@ function standardSections(
 ): DisclosureSection[] {
   return [
     {
-      heading: "Using electronic records and signatures",
-      text: `${sender} asks you to receive this document and sign it electronically instead of on paper. If you agree, your electronic signature has the same effect as a handwritten one, and the documents you receive this way count as delivered to you in writing.`,
+      heading: "Uso de registros e assinaturas eletrônicas",
+      text: `${sender} pede que você receba este documento e o assine eletronicamente em vez de em papel. Se você concordar, sua assinatura eletrônica tem o mesmo efeito de uma assinatura à mão, e os documentos recebidos desta forma contam como entregues a você por escrito.`,
     },
     {
-      heading: "You can choose paper instead",
-      text: `You do not have to agree. To sign on paper instead, or to ask for a paper copy of any document after signing, contact ${contact}. A paper copy is free unless ${sender} tells you otherwise before you ask.`,
+      heading: "Você pode escolher papel",
+      text: `Você não é obrigado a concordar. Para assinar em papel, ou para pedir uma cópia em papel de qualquer documento depois de assinar, fale com ${contact}. A cópia em papel é gratuita, a menos que ${sender} avise o contrário antes do seu pedido.`,
     },
     {
-      heading: "Withdrawing your agreement",
-      text: `You can withdraw this agreement at any time before you sign by declining or by telling ${contact}. Withdrawing does not undo a signature you already gave.`,
+      heading: "Desistir do seu consentimento",
+      text: `Você pode desistir deste consentimento a qualquer momento antes de assinar, recusando ou avisando ${contact}. Desistir não desfaz uma assinatura que você já deu.`,
     },
     {
-      heading: "What you need",
-      text: "A current web browser and a device that can open and save PDF files. You will receive the signed document by email, so keep your email address up to date with the sender. Download and keep the signed copy: it is your record.",
+      heading: "Do que você precisa",
+      text: "Um navegador atual e um dispositivo que abra e salve arquivos PDF. Você receberá o documento assinado por e-mail, então mantenha seu e-mail atualizado com o remetente. Baixe e guarde a cópia assinada: ela é o seu registro.",
     },
     {
-      heading: "This agreement covers",
-      text: "This document and the notices about it that are sent to you through this site.",
+      heading: "Este consentimento cobre",
+      text: "Este documento e os avisos sobre ele enviados a você por este site.",
     },
   ];
 }
@@ -81,7 +81,7 @@ export function standardDisclosureTemplate(): string {
 }
 
 export const CONSENT_STATEMENT =
-  "I have read the disclosure above, I can open and save PDF files on this device, and I agree to use electronic records and signatures for this document.";
+  "Li o aviso acima, consigo abrir e salvar arquivos PDF neste dispositivo e concordo em usar registros e assinaturas eletrônicas para este documento.";
 
 /**
  * A custom disclosure as it is stored: line endings made the same and the
@@ -134,14 +134,14 @@ export function validateCustomDisclosure(
   }
 
   if (normalized.length > DISCLOSURE_MAX_LENGTH) {
-    return `Keep this to ${DISCLOSURE_MAX_LENGTH} characters or fewer.`;
+    return `Use no máximo ${DISCLOSURE_MAX_LENGTH} caracteres.`;
   }
 
   for (const paragraph of splitParagraphs(normalized)) {
     const { body, heading } = splitHeading(paragraph);
 
     if (heading !== null && (heading.length === 0 || body.length === 0)) {
-      return 'Put some words under each heading. A heading is a line that starts with "## ".';
+      return 'Escreva algo abaixo de cada título. Um título é uma linha que começa com "## ".';
     }
   }
 

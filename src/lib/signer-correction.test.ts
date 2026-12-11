@@ -47,7 +47,7 @@ test("a signer_corrected event is described in plain words", () => {
       signerEmail: "new@example.test",
       signerName: "Riley Recipient",
     }),
-    "Signer email corrected from old@example.test to new@example.test",
+    "E-mail do signatário corrigido de old@example.test para new@example.test",
   );
   assert.equal(
     describeSignerCorrectedEvent({
@@ -56,7 +56,7 @@ test("a signer_corrected event is described in plain words", () => {
       signerEmail: "riley@example.test",
       signerName: "Riley Recipient",
     }),
-    "Signer name corrected from Rily to Riley Recipient",
+    "Nome do signatário corrigido de Rily para Riley Recipient",
   );
   assert.equal(
     describeSignerCorrectedEvent({
@@ -65,20 +65,20 @@ test("a signer_corrected event is described in plain words", () => {
       signerEmail: "new@example.test",
       signerName: "Riley Recipient",
     }),
-    "Signer corrected from Rily <old@example.test> to Riley Recipient <new@example.test>",
+    "Signatário corrigido de Rily <old@example.test> para Riley Recipient <new@example.test>",
   );
   assert.equal(
     describeSignerCorrectedEvent({
       previousName: "Riley Recipient",
       signerName: "Riley Recipient",
     }),
-    "Signer email was corrected",
+    "O e-mail do signatário foi corrigido",
   );
   assert.equal(
     describeSignerCorrectedEvent({
       previousName: "Rily",
       signerName: "Riley Recipient",
     }),
-    "Signer name corrected from Rily to Riley Recipient",
+    "Nome do signatário corrigido de Rily para Riley Recipient",
   );
 });

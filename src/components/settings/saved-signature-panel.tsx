@@ -38,7 +38,7 @@ export function SavedSignaturePanel({
           error?: string;
         } | null;
 
-        setError(payload?.error ?? "We couldn't save your signature.");
+        setError(payload?.error ?? "Não foi possível salvar sua assinatura.");
         return;
       }
 
@@ -47,7 +47,7 @@ export function SavedSignaturePanel({
       setError(
         uploadError instanceof SignatureImageError
           ? uploadError.message
-          : "We couldn't save your signature.",
+          : "Não foi possível salvar sua assinatura.",
       );
     } finally {
       setIsBusy(false);
@@ -67,25 +67,23 @@ export function SavedSignaturePanel({
     if (response?.ok) {
       setSignature(null);
     } else {
-      setError("We couldn't remove your signature.");
+      setError("Não foi possível remover sua assinatura.");
     }
   }
 
   return (
     <section className="panel space-y-5 p-6 sm:p-8">
       <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-        Signature
+        Assinatura
       </h2>
       <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-        Upload a photo or scan of your signature, dark ink on light paper. It is
-        offered when you sign a document sent to your account&apos;s address
-        while signed in.
+        Envie uma foto ou digitalização da sua assinatura, tinta escura em papel claro. Ela é oferecida quando você assina, conectado, um documento enviado ao e-mail da sua conta.
       </p>
       {signature ? (
         <div className="flex h-[140px] max-w-md items-center justify-center rounded-xl border border-(--border-strong) bg-white p-4">
           {/* eslint-disable-next-line @next/next/no-img-element -- a data URL */}
           <img
-            alt="Your saved signature"
+            alt="Sua assinatura salva"
             className="max-h-full max-w-full object-contain"
             src={signature}
           />
@@ -93,7 +91,7 @@ export function SavedSignaturePanel({
       ) : null}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="block">
-          <span className="sr-only">Choose a signature image</span>
+          <span className="sr-only">Escolher uma imagem da assinatura</span>
           <input
             accept="image/png,image/jpeg,image/webp"
             className="block w-full text-sm text-(--secondary) file:mr-3 file:rounded-lg file:border-0 file:bg-(--surface-strong) file:px-3 file:py-2 file:text-sm file:font-semibold"
@@ -111,7 +109,7 @@ export function SavedSignaturePanel({
             onClick={() => void handleRemove()}
             variant="secondary"
           >
-            Remove
+            Remover
           </ShellButton>
         ) : null}
       </div>

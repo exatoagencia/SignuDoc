@@ -177,11 +177,11 @@ test("a partly filled copy recipient is refused, and a late preview does not mat
   );
   assert.match(
     copyRecipientPairError("Zofia Copy", "") ?? "",
-    /copy recipient's email/,
+    /e-mail do destinatário de cópia/,
   );
   assert.match(
     copyRecipientPairError("", "zofia@example.test") ?? "",
-    /copy recipient's name/,
+    /nome do destinatário de cópia/,
   );
 
   const checked = {
@@ -212,7 +212,7 @@ test("the header is refused when a signer's columns are missing", () => {
   );
   assert.equal(
     parseBulkSendCsv("name,email\n", oneRole, "NDA").error,
-    "Add at least one person.",
+    "Adicione pelo menos uma pessoa.",
   );
 });
 
@@ -236,11 +236,11 @@ test("a missing name, a bad email, a duplicate row and the same person twice are
     rows.map((row) => [row.rowNumber, row.status, row.reason]),
     [
       [1, "ok", null],
-      [2, "skipped", "Name is required."],
-      [3, "skipped", "Enter a valid email address."],
-      [4, "skipped", "This row is the same as row 1."],
+      [2, "skipped", "O nome é obrigatório."],
+      [3, "skipped", "Digite um endereço de e-mail válido."],
+      [4, "skipped", "Esta linha é igual à linha 1."],
       [5, "ok", null],
-      [6, "skipped", "This row is the same as row 5."],
+      [6, "skipped", "Esta linha é igual à linha 5."],
     ],
   );
 
@@ -290,7 +290,7 @@ test("rows with the same shared inbox are told apart by who fills each role", ()
     [
       ["ok", null],
       ["ok", null],
-      ["skipped", "This row is the same as row 1."],
+      ["skipped", "Esta linha é igual à linha 1."],
     ],
   );
 });
@@ -334,7 +334,7 @@ test("a title that is too long is skipped, and a copy recipient's address cannot
   );
 
   assert.equal(copyClash[0]?.status, "skipped");
-  assert.match(copyClash[0]?.reason ?? "", /copy recipient/);
+  assert.match(copyClash[0]?.reason ?? "", /destinatário de cópia/);
 });
 
 test("the 201st row is skipped and the first 200 stay", () => {
@@ -399,7 +399,7 @@ test("a results CSV records each row without turning a cell into a formula", () 
 
   assert.match(
     csv,
-    /^Row,Status,Reason,Title,Signer 1 name,Signer 1 email,Envelope\r\n/,
+    /^Linha,Status,Motivo,Título,Signer 1 name,Signer 1 email,Envelope\r\n/,
   );
   assert.match(csv, /sent,.*\/envelopes\/e1/);
   assert.match(csv, /"'=HYPERLINK\(""x""\)"/);

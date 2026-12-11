@@ -22,7 +22,7 @@ function loadImage(file: File): Promise<HTMLImageElement> {
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new SignatureImageError("This file is not an image we can read."));
+      reject(new SignatureImageError("Este arquivo não é uma imagem que conseguimos ler."));
     };
     image.src = url;
   });
@@ -87,7 +87,7 @@ function dataUrlBytes(dataUrl: string): number {
 
 export async function signatureImageFromFile(file: File): Promise<string> {
   if (!file.type.startsWith("image/")) {
-    throw new SignatureImageError("Choose an image file (PNG or JPEG).");
+    throw new SignatureImageError("Escolha um arquivo de imagem (PNG ou JPEG).");
   }
 
   const image = await loadImage(file);
@@ -104,7 +104,7 @@ export async function signatureImageFromFile(file: File): Promise<string> {
   const context = work.getContext("2d", { willReadFrequently: true });
 
   if (!context) {
-    throw new SignatureImageError("This browser cannot prepare the image.");
+    throw new SignatureImageError("Este navegador não consegue preparar a imagem.");
   }
 
   context.drawImage(image, 0, 0, work.width, work.height);
@@ -114,7 +114,7 @@ export async function signatureImageFromFile(file: File): Promise<string> {
 
   if (!bounds) {
     throw new SignatureImageError(
-      "No signature found in this image. Use dark ink on light paper.",
+      "Nenhuma assinatura encontrada nesta imagem. Use tinta escura em papel claro.",
     );
   }
 
@@ -139,7 +139,7 @@ export async function signatureImageFromFile(file: File): Promise<string> {
 
   if (dataUrlBytes(dataUrl) > MAX_DRAWN_SIGNATURE_BYTES) {
     throw new SignatureImageError(
-      "This image is too detailed. Crop it to the signature.",
+      "Esta imagem é detalhada demais. Recorte-a na assinatura.",
     );
   }
 

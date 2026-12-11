@@ -21,14 +21,14 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
     );
 
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("A checkbox group");
-    await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+    await page.getByLabel("Título do envelope").fill("A checkbox group");
+    await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
     await page.getByRole("button", { name: "Next ->" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
     await page.getByLabel("Signer 1 name").fill("Cora Checkbox");
     await page.getByLabel("Signer 1 email").fill(SIGNER_EMAIL);
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
     await expect(
       page.getByRole("img", { name: "Rendered PDF page 1" }),
@@ -54,10 +54,10 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
       locator.filter({ visible: true });
 
     await visible(
-      page.getByRole("button", { name: "+ Add a box to make a group" }),
+      page.getByRole("button", { name: "+ Adicionar uma caixa para formar um grupo" }),
     ).click();
     await visible(
-      page.getByRole("button", { name: "+ Add a box to this group" }),
+      page.getByRole("button", { name: "+ Adicionar uma caixa a este grupo" }),
     ).click();
     await expect(
       page
@@ -70,10 +70,10 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
     ).toHaveCount(0);
 
     await visible(
-      page.getByRole("combobox", { name: "The signer ticks" }),
+      page.getByRole("combobox", { name: "O signatário marca" }),
     ).selectOption("exactly");
     await visible(
-      page.getByRole("combobox", { name: "Number of boxes" }),
+      page.getByRole("combobox", { name: "Número de caixas" }),
     ).selectOption("2");
     await expect(
       page
@@ -83,16 +83,16 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
     await expect(page.getByText("4 fields placed").first()).toBeVisible();
     await expect(page.getByRole("status")).toHaveText("Saved");
 
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/review$/);
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
   });
 
@@ -108,14 +108,14 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
 
     await signer.goto(extractLink(invitation.text, "/sign/"));
 
-    const consent = signer.getByRole("dialog", { name: "Before you sign" });
+    const consent = signer.getByRole("dialog", { name: "Antes de assinar" });
 
     await consent
       .getByRole("checkbox", {
-        name: "I agree to use electronic records and signatures",
+        name: "Concordo em usar registros e assinaturas eletrônicas",
       })
       .check();
-    await consent.getByRole("button", { name: "Agree and continue" }).click();
+    await consent.getByRole("button", { name: "Concordar e continuar" }).click();
     await expect(consent).toBeHidden();
 
     // The signature and the group; the three boxes are one question.
@@ -124,8 +124,8 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
       .getByRole("button", { exact: true, name: "Signature" })
       .click();
     await signer
-      .getByRole("dialog", { name: "Add your signature" })
-      .getByRole("button", { name: "Apply signature" })
+      .getByRole("dialog", { name: "Adicione sua assinatura" })
+      .getByRole("button", { name: "Aplicar assinatura" })
       .click();
 
     const boxes = signer.getByRole("button", {
@@ -160,8 +160,8 @@ test("a checkbox group asks the signer to tick exactly as many boxes as its rule
 
     await finish.click();
     await signer
-      .getByRole("dialog", { name: "Finish signing?" })
-      .getByRole("button", { name: "Finish signing" })
+      .getByRole("dialog", { name: "Concluir a assinatura?" })
+      .getByRole("button", { name: "Concluir assinatura" })
       .click();
     await expect(signer).toHaveURL(/\/sign\/[^/]+\/done/);
     await context.close();

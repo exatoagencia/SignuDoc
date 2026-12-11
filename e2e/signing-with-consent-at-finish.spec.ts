@@ -53,9 +53,9 @@ test("an administrator lets signers agree to electronic records when they finish
     await expect(before).toBeChecked();
     await atFinish.check();
     await page
-      .getByRole("button", { name: "Save organization settings" })
+      .getByRole("button", { name: "Salvar configurações da organização" })
       .click();
-    await expect(page.getByText("Organization settings saved.")).toBeVisible();
+    await expect(page.getByText("Configurações da organização salvas.")).toBeVisible();
 
     await page.reload();
     await expect(atFinish).toBeChecked();
@@ -67,14 +67,14 @@ test("an administrator lets signers agree to electronic records when they finish
     );
 
     await page.goto("/envelopes/new");
-    await page.getByLabel("Envelope title").fill("Agree when finishing");
-    await page.getByLabel("Upload PDF").setInputFiles(pdfPath);
+    await page.getByLabel("Título do envelope").fill("Agree when finishing");
+    await page.getByLabel("Enviar PDF").setInputFiles(pdfPath);
     await page.getByRole("button", { name: "Next ->" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+\/signers$/);
 
     await page.getByLabel("Signer 1 name").fill("Fern Finish");
     await page.getByLabel("Signer 1 email").fill(SIGNER_EMAIL);
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/prepare$/);
 
     const placementTarget = page.getByLabel("Place Signature on page 1");
@@ -87,16 +87,16 @@ test("an administrator lets signers agree to electronic records when they finish
       position: { x: box!.width * 0.3, y: box!.height * 0.6 },
     });
     await expect(page.getByRole("status")).toHaveText("Saved");
-    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: "Próximo →" }).click();
     await expect(page).toHaveURL(/\/review$/);
-    await page.getByRole("button", { name: "Send envelope" }).click();
+    await page.getByRole("button", { name: "Enviar envelope" }).click();
 
     const confirmation = page.getByRole("dialog", {
-      name: "Send this envelope?",
+      name: "Enviar este envelope?",
     });
 
     await confirmation.getByRole("checkbox").check();
-    await confirmation.getByRole("button", { name: "Send now" }).click();
+    await confirmation.getByRole("button", { name: "Enviar agora" }).click();
     await expect(page).toHaveURL(/\/envelopes\/[^/]+$/);
     envelopeUrl = page.url();
   });
@@ -117,24 +117,24 @@ test("an administrator lets signers agree to electronic records when they finish
       signerPage.getByRole("img", { name: "Rendered PDF page 1" }),
     ).toBeVisible();
     await expect(
-      signerPage.getByRole("dialog", { name: "Before you sign" }),
+      signerPage.getByRole("dialog", { name: "Antes de assinar" }),
     ).toHaveCount(0);
 
     await signerPage
       .getByRole("button", { exact: true, name: "Signature" })
       .click();
     await signerPage
-      .getByRole("dialog", { name: "Add your signature" })
-      .getByRole("button", { name: "Apply signature" })
+      .getByRole("dialog", { name: "Adicione sua assinatura" })
+      .getByRole("button", { name: "Aplicar assinatura" })
       .click();
     await signerPage.getByRole("button", { name: "Finish" }).click();
 
-    const finish = signerPage.getByRole("dialog", { name: "Finish signing?" });
-    const finishButton = finish.getByRole("button", { name: "Finish signing" });
+    const finish = signerPage.getByRole("dialog", { name: "Concluir a assinatura?" });
+    const finishButton = finish.getByRole("button", { name: "Concluir assinatura" });
 
     await expect(
       finish.getByRole("region", {
-        name: "Electronic records and signatures disclosure",
+        name: "Aviso sobre registros e assinaturas eletrônicas",
       }),
     ).toBeVisible();
     await expect(finishButton).toBeDisabled();
@@ -148,7 +148,7 @@ test("an administrator lets signers agree to electronic records when they finish
     );
     await finishOrdinarySigning(signerPage);
     await expect(finish.getByRole("alert")).toHaveText(
-      "Your agreement could not be saved right now.",
+      "Não foi possível salvar sua concordância agora.",
     );
     await expect(signerPage).not.toHaveURL(/\/done/);
 

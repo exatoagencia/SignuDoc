@@ -46,7 +46,7 @@ test("envelope title validation enforces the 160-character trimmed limit (issue 
 test("suggested titles from long PDF filenames stay within 160 well-formed characters", () => {
   assert.equal(
     suggestEnvelopeTitle("nda-client-bravo-2026.pdf"),
-    "NDA - Client Bravo",
+    "Contrato - Cliente Bravo",
   );
   assert.equal(
     suggestEnvelopeTitle("master_service-agreement2026.pdf"),
@@ -141,8 +141,8 @@ test("HTTP 400/413 PDF defects still clear the invalid selected PDF", () => {
   }
 
   for (const message of [
-    "A PDF file is required.",
-    "The upload could not be read. Choose the PDF again and retry.",
+    "É preciso um arquivo PDF.",
+    "Não foi possível ler o envio. Escolha o PDF de novo e tente outra vez.",
     "This PDF has no pages. Please upload a valid PDF.",
   ]) {
     assert.deepEqual(
@@ -157,12 +157,12 @@ test("HTTP 400/413 PDF defects still clear the invalid selected PDF", () => {
 
   assert.deepEqual(
     classifyEnvelopeCreateFailure({
-      error: "This file exceeds the 20 MB limit.",
+      error: "Este arquivo passa do limite de 20 MB.",
       status: 413,
     }),
     {
       clearSelectedFile: true,
-      message: "This file exceeds the 20 MB limit.",
+      message: "Este arquivo passa do limite de 20 MB.",
       target: "upload",
     },
   );
@@ -171,15 +171,15 @@ test("HTTP 400/413 PDF defects still clear the invalid selected PDF", () => {
 test("non-file upload, direct-upload, rate-limit, and server errors keep the selected PDF", () => {
   const nonFileFailures = [
     { error: getPdfImportErrorMessage("upload_failed"), status: 400 },
-    { error: "Invalid envelope request.", status: 400 },
-    { error: "Direct uploads are not available on this install.", status: 400 },
-    { error: "Invalid upload reference.", status: 400 },
+    { error: "Pedido de envelope inválido.", status: 400 },
+    { error: "Envios diretos não estão disponíveis nesta instalação.", status: 400 },
+    { error: "Referência de envio inválida.", status: 400 },
     {
-      error: "The uploaded file was not found. Please upload it again.",
+      error: "O arquivo enviado não foi encontrado. Envie-o de novo.",
       status: 400,
     },
     { error: "Too many requests. Try again shortly.", status: 429 },
-    { error: "Unable to create the draft envelope.", status: 500 },
+    { error: "Não foi possível criar o rascunho do envelope.", status: 500 },
   ];
 
   for (const failure of nonFileFailures) {
@@ -194,7 +194,7 @@ test("non-file upload, direct-upload, rate-limit, and server errors keep the sel
     classifyEnvelopeCreateFailure({ error: null, status: 400 }),
     {
       clearSelectedFile: false,
-      message: "Something went wrong. Please try again.",
+      message: "Algo deu errado. Tente novamente.",
       target: "upload",
     },
   );

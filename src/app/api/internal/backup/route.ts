@@ -32,7 +32,7 @@ async function handle(request: Request) {
   const caller = identifyRetentionCaller(request.headers.get("authorization"));
 
   if (caller === "denied") {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
   const settings = readBackupSettings();
@@ -52,7 +52,7 @@ async function handle(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The backup store is the app's own store." },
+      { error: "O armazenamento de backup é o mesmo do próprio app." },
       { status: 500 },
     );
   }
@@ -81,8 +81,8 @@ async function handle(request: Request) {
     logSecurityEvent(failed ? "error" : "info", {
       category: "backup_finished",
       message: failed
-        ? `The backup finished, but ${String(summary.fileFailures.length)} files could not be copied.`
-        : "The backup finished.",
+        ? `O backup terminou, mas ${String(summary.fileFailures.length)} arquivos não puderam ser copiados.`
+        : "O backup terminou.",
       metadata: { ...summary, fileFailures: summary.fileFailures.slice(0, 20) },
     });
 
@@ -95,7 +95,7 @@ async function handle(request: Request) {
     logRouteError(error, {
       category: "backup_failure",
       ipAddress: getClientIpAddress(request.headers),
-      message: "The backup failed.",
+      message: "O backup falhou.",
       path: getRequestPathname(request),
     });
 

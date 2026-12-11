@@ -244,7 +244,7 @@ export function createSmtpEmailService({
         if (!isTransient(error) || attempt >= TRANSIENT_RETRIES) {
           throw error instanceof Error
             ? error
-            : new Error("Email delivery failed.");
+            : new Error("A entrega do e-mail falhou.");
         }
 
         await wait(TRANSIENT_WAIT_MS * (attempt + 1));

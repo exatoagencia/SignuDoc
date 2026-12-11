@@ -126,11 +126,11 @@ const statusPillClasses: Record<EnvelopeStatus, string> = {
 };
 
 const statusLabelMap: Record<EnvelopeStatus, string> = {
-  completed: "Completed",
-  declined: "Declined",
-  draft: "Draft",
-  sent: "Sent",
-  voided: "Voided",
+  completed: "Concluído",
+  declined: "Recusado",
+  draft: "Rascunho",
+  sent: "Enviado",
+  voided: "Anulado",
 };
 
 const signerStatusPillClasses: Record<SignerStatus, string> = {
@@ -141,10 +141,10 @@ const signerStatusPillClasses: Record<SignerStatus, string> = {
 };
 
 const signerStatusLabelMap: Record<SignerStatus, string> = {
-  declined: "Declined",
-  pending: "Pending",
-  signed: "Signed",
-  waiting: "Waiting",
+  declined: "Recusado",
+  pending: "Pendente",
+  signed: "Assinado",
+  waiting: "Aguardando",
 };
 
 const signerStatusIcons: Record<SignerStatus, LucideIcon> = {
@@ -197,13 +197,13 @@ export function EnvelopeDetailShell({
   if (initialState === "error") {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description="Não foi possível carregar este envelope. Tente novamente."
         footer={
           <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
+            Tentar de novo
           </ShellButton>
         }
-        title="Couldn't load this envelope"
+        title="Não foi possível carregar este envelope"
         tone="error"
       />
     );
@@ -212,10 +212,10 @@ export function EnvelopeDetailShell({
   if (initialState === "not-found") {
     return (
       <StatusPanel
-        action={{ href: "/dashboard", label: "Back to documents" }}
-        description="We couldn't find this envelope, or you no longer have access to it."
-        eyebrow="Unavailable"
-        title="This envelope is unavailable"
+        action={{ href: "/dashboard", label: "Voltar para documentos" }}
+        description="Não encontramos este envelope, ou você não tem mais acesso a ele."
+        eyebrow="Indisponível"
+        title="Este envelope está indisponível"
         tone="error"
       />
     );
@@ -224,13 +224,13 @@ export function EnvelopeDetailShell({
   if (!record) {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description="Não foi possível carregar este envelope. Tente novamente."
         footer={
           <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
+            Tentar de novo
           </ShellButton>
         }
-        title="Couldn't load this envelope"
+        title="Não foi possível carregar este envelope"
         tone="error"
       />
     );
@@ -254,7 +254,7 @@ export function EnvelopeDetailShell({
     activeRecord.status === "sent" &&
     typeof manualReminderState?.nextAvailableAt === "number" ? (
       <>
-        You can send another reminder after{" "}
+        Você pode enviar outro lembrete depois de{" "}
         <LocalTime timestamp={manualReminderState.nextAvailableAt} />.
       </>
     ) : null;
@@ -332,7 +332,7 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to send a reminder right now.");
+      setActionError(payload?.error ?? "Não foi possível enviar um lembrete agora.");
     } finally {
       setIsSendingReminder(false);
     }
@@ -357,9 +357,9 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to change the deadline.");
+      setActionError(payload?.error ?? "Não foi possível alterar o prazo.");
     } catch {
-      setActionError("Unable to change the deadline.");
+      setActionError("Não foi possível alterar o prazo.");
     } finally {
       setIsChangingDeadline(false);
     }
@@ -394,9 +394,9 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to correct this signer.");
+      setActionError(payload?.error ?? "Não foi possível corrigir este signatário.");
     } catch {
-      setActionError("Unable to correct this signer.");
+      setActionError("Não foi possível corrigir este signatário.");
     } finally {
       setIsCorrectingSigner(false);
     }
@@ -421,9 +421,9 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to change the reminders.");
+      setActionError(payload?.error ?? "Não foi possível alterar os lembretes.");
     } catch {
-      setActionError("Unable to change the reminders.");
+      setActionError("Não foi possível alterar os lembretes.");
     } finally {
       setIsChangingReminders(false);
     }
@@ -454,9 +454,9 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to copy this envelope.");
+      setActionError(payload?.error ?? "Não foi possível copiar este envelope.");
     } catch {
-      setActionError("Unable to copy this envelope.");
+      setActionError("Não foi possível copiar este envelope.");
     } finally {
       setIsCopyingDraft(false);
     }
@@ -476,7 +476,7 @@ export function EnvelopeDetailShell({
       } | null;
 
       if (!response.ok) {
-        setActionError(payload?.error ?? "Unable to delete this draft.");
+        setActionError(payload?.error ?? "Não foi possível excluir este rascunho.");
         return;
       }
 
@@ -502,7 +502,7 @@ export function EnvelopeDetailShell({
 
       if (!response.ok) {
         setActionError(
-          payload?.error ?? "Unable to schedule this envelope's deletion.",
+          payload?.error ?? "Não foi possível agendar a exclusão deste envelope.",
         );
         return;
       }
@@ -512,7 +512,7 @@ export function EnvelopeDetailShell({
     } catch {
       // The request may or may not have reached the server.
       setActionError(
-        "Could not reach the server. Reload the page to see whether the deletion was scheduled.",
+        "Não foi possível falar com o servidor. Recarregue a página para ver se a exclusão foi agendada.",
       );
     } finally {
       setIsDeletingFinished(false);
@@ -532,14 +532,14 @@ export function EnvelopeDetailShell({
       } | null;
 
       if (!response.ok) {
-        setActionError(payload?.error ?? "Unable to cancel this deletion.");
+        setActionError(payload?.error ?? "Não foi possível cancelar esta exclusão.");
         return;
       }
 
       window.location.reload();
     } catch {
       setActionError(
-        "Could not reach the server. Reload the page to see whether the deletion was cancelled.",
+        "Não foi possível falar com o servidor. Recarregue a página para ver se a exclusão foi cancelada.",
       );
     } finally {
       setIsCancellingDeletion(false);
@@ -574,7 +574,7 @@ export function EnvelopeDetailShell({
         return;
       }
 
-      setActionError(payload?.error ?? "Unable to void this envelope.");
+      setActionError(payload?.error ?? "Não foi possível anular este envelope.");
     } finally {
       setIsVoidingEnvelope(false);
     }
@@ -590,17 +590,17 @@ export function EnvelopeDetailShell({
           }
         >
           {isOwnEnvelope
-            ? "← Documents"
+            ? "← Documentos"
             : ownerListView === "team"
-              ? "← Team envelopes"
-              : "← All envelopes"}
+              ? "← Envelopes da equipe"
+              : "← Todos os envelopes"}
         </Link>
 
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-5">
             {documentUrl ? (
               <a
-                aria-label={`View ${activeRecord.title} (opens in a new tab)`}
+                aria-label={`Ver ${activeRecord.title} (abre em nova aba)`}
                 className="hidden h-28 shrink-0 items-center justify-center rounded-2xl bg-(--surface) px-4 py-3 outline-none transition hover:bg-(--surface-strong) focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex"
                 href={documentUrl}
                 rel="noopener noreferrer"
@@ -637,15 +637,15 @@ export function EnvelopeDetailShell({
                       : statusPillClasses[activeRecord.status]
                   }`}
                 >
-                  {isExpired ? "Expired" : statusLabelMap[activeRecord.status]}
+                  {isExpired ? "Expirado" : statusLabelMap[activeRecord.status]}
                 </span>
                 <p className="text-sm text-(--secondary)">
-                  Created{" "}
+                  Criado{" "}
                   <LocalTime format="date" timestamp={activeRecord.createdAt} />
                 </p>
                 {ownerLabel ? (
                   <p className="text-sm text-(--secondary)">
-                    Sent by {ownerLabel}
+                    Enviado por {ownerLabel}
                   </p>
                 ) : null}
                 {record.signatureTypeLabel ? (
@@ -665,7 +665,7 @@ export function EnvelopeDetailShell({
                   className="size-[1.125rem]"
                   strokeWidth={2.2}
                 />
-                View document
+                Ver documento
               </ShellButton>
             ) : null}
 
@@ -675,10 +675,10 @@ export function EnvelopeDetailShell({
                   onClick={() => setActiveModal("delete-draft")}
                   variant="secondary"
                 >
-                  Delete draft
+                  Excluir rascunho
                 </ShellButton>
                 <ShellButton href={`/envelopes/${envelopeId}/prepare`}>
-                  Continue editing
+                  Continuar editando
                 </ShellButton>
               </>
             ) : null}
@@ -689,14 +689,14 @@ export function EnvelopeDetailShell({
                   onClick={() => setActiveModal("void-envelope")}
                   variant="secondary"
                 >
-                  Void envelope
+                  Anular envelope
                 </ShellButton>
                 <ShellButton
                   disabled={!activeSigner || reminderLimited}
                   loading={isSendingReminder}
                   onClick={handleSendReminder}
                 >
-                  Send reminder
+                  Enviar lembrete
                 </ShellButton>
               </>
             ) : null}
@@ -707,7 +707,7 @@ export function EnvelopeDetailShell({
                   onClick={() => handleDownload("evidence")}
                   variant="secondary"
                 >
-                  Download certificate
+                  Baixar certificado
                 </ShellButton>
                 <ShellButton onClick={() => handleDownload("signed")}>
                   <DownloadIcon
@@ -715,7 +715,7 @@ export function EnvelopeDetailShell({
                     className="size-[1.125rem]"
                     strokeWidth={2.2}
                   />
-                  Download signed PDF
+                  Baixar PDF assinado
                 </ShellButton>
               </>
             ) : null}
@@ -726,7 +726,7 @@ export function EnvelopeDetailShell({
                 onClick={() => handleDownload("evidence")}
                 variant="secondary"
               >
-                Download certificate
+                Baixar certificado
               </ShellButton>
             ) : null}
 
@@ -740,7 +740,7 @@ export function EnvelopeDetailShell({
                     }}
                     variant="secondary"
                   >
-                    Copy to new draft
+                    Copiar para novo rascunho
                   </ShellButton>
                 ) : null}
                 <ShellButton
@@ -753,7 +753,7 @@ export function EnvelopeDetailShell({
                   }
                   variant="secondary"
                 >
-                  Export audit trail
+                  Exportar trilha de auditoria
                 </ShellButton>
               </>
             ) : null}
@@ -766,7 +766,7 @@ export function EnvelopeDetailShell({
                 }}
                 variant="secondary"
               >
-                Cancel deletion
+                Cancelar exclusão
               </ShellButton>
             ) : null}
 
@@ -782,7 +782,7 @@ export function EnvelopeDetailShell({
                 }}
                 variant="secondary"
               >
-                Delete envelope
+                Excluir envelope
               </ShellButton>
             ) : null}
           </div>
@@ -794,7 +794,7 @@ export function EnvelopeDetailShell({
             role="status"
           >
             <p className="font-semibold">
-              Scheduled to be deleted on{" "}
+              Exclusão agendada para{" "}
               <LocalTime
                 format="date"
                 timestamp={scheduledDeletion.deleteAfter}
@@ -802,12 +802,12 @@ export function EnvelopeDetailShell({
             </p>
             <p className="text-(--secondary)">
               {canDeleteFinished
-                ? `${scheduledDeletion.requestedByEmail} asked for it. Any administrator can cancel until then.`
-                : `An administrator (${scheduledDeletion.requestedByEmail}) asked for it. Download ${describeFilesToKeep(record.status)} before then if you need to keep ${keepPronoun(record.status)}.`}
+                ? `${scheduledDeletion.requestedByEmail} pediu a exclusão. Qualquer administrador pode cancelar até lá.`
+                : `Um administrador (${scheduledDeletion.requestedByEmail}) pediu a exclusão. Baixe ${describeFilesToKeep(record.status)} antes disso se precisar ${keepPronoun(record.status)}.`}
             </p>
             {scheduledDeletion.reason ? (
               <p className="text-(--secondary)">
-                Reason: {scheduledDeletion.reason}
+                Motivo: {scheduledDeletion.reason}
               </p>
             ) : null}
           </div>
@@ -841,7 +841,7 @@ export function EnvelopeDetailShell({
                 }}
                 type="button"
               >
-                {isExpired ? "Set a new deadline" : "Change deadline"}
+                {isExpired ? "Definir novo prazo" : "Alterar prazo"}
               </button>
             ) : null}
           </div>
@@ -861,7 +861,7 @@ export function EnvelopeDetailShell({
                 }}
                 type="button"
               >
-                Change reminders
+                Alterar lembretes
               </button>
             ) : null}
           </div>
@@ -874,12 +874,12 @@ export function EnvelopeDetailShell({
             }`}
             role="status"
           >
-            <p>Saved as the template &ldquo;{savedTemplateName}&rdquo;.</p>
+            <p>Salvo como o modelo &ldquo;{savedTemplateName}&rdquo;.</p>
             <Link
               className="shrink-0 underline underline-offset-4"
               href="/templates"
             >
-              View templates
+              Ver modelos
             </Link>
           </div>
         ) : isOwnEnvelope && activeRecord.signers.length > 0 ? (
@@ -889,8 +889,7 @@ export function EnvelopeDetailShell({
             }`}
           >
             <p className="text-sm leading-6 text-(--secondary)">
-              Send this kind of document often? Keep its fields and signing
-              order as a template.
+              Envia este tipo de documento com frequência? Guarde os campos e a ordem de assinatura como modelo.
             </p>
             <button
               className="btn-quiet shrink-0"
@@ -900,7 +899,7 @@ export function EnvelopeDetailShell({
               }}
               type="button"
             >
-              Save as template
+              Salvar como modelo
             </button>
           </div>
         ) : null}
@@ -919,9 +918,9 @@ export function EnvelopeDetailShell({
       >
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Signers</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">Signatários</h2>
             <span className="pill pill-neutral">
-              {activeRecord.signers.length} total
+              {activeRecord.signers.length} no total
             </span>
           </div>
 
@@ -969,10 +968,10 @@ export function EnvelopeDetailShell({
                             />
                             {signer.role === "approver" &&
                             signer.status === "signed"
-                              ? "Approved"
+                              ? "Aprovado"
                               : signer.role === "approver" &&
                                   signer.status === "declined"
-                                ? "Rejected"
+                                ? "Rejeitado"
                                 : signerStatusLabelMap[signer.status]}
                           </span>
                           {signer.statusDetail ? (
@@ -1008,7 +1007,7 @@ export function EnvelopeDetailShell({
                                 className="size-3.5"
                                 strokeWidth={2.4}
                               />
-                              Change
+                              Alterar
                             </button>
                           ) : null}
                         </div>
@@ -1027,7 +1026,7 @@ export function EnvelopeDetailShell({
           {record.copyRecipients && record.copyRecipients.length > 0 ? (
             <div className="mt-6">
               <h3 className="text-[0.9375rem] font-extrabold text-(--fg)">
-                Receives a copy
+                Recebe uma cópia
               </h3>
               <p className="mt-1 text-sm leading-6 text-(--secondary)">
                 {describeCopyRecipientDelivery(activeRecord.status)}
@@ -1050,9 +1049,9 @@ export function EnvelopeDetailShell({
 
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Timeline</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">Linha do tempo</h2>
             <span className="pill pill-neutral">
-              {activeRecord.timeline.length} events
+              {activeRecord.timeline.length} eventos
             </span>
           </div>
 
@@ -1080,7 +1079,7 @@ export function EnvelopeDetailShell({
                     event.description
                   ) : (
                     <>
-                      Deadline set to <LocalTime timestamp={event.deadlineAt} />
+                      Prazo definido para <LocalTime timestamp={event.deadlineAt} />
                     </>
                   )}
                 </p>
@@ -1155,41 +1154,41 @@ export function EnvelopeDetailShell({
 
       {activeModal === "delete-draft" ? (
         <ConfirmationDialog
-          confirmLabel="Delete draft"
+          confirmLabel="Excluir rascunho"
           description={[
-            "This draft has not been sent yet.",
-            "Deleting it will permanently remove the draft and its placed fields.",
+            "Este rascunho ainda não foi enviado.",
+            "Excluir apaga para sempre o rascunho e os campos posicionados.",
           ]}
           errorMessage={actionError}
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteDraft}
           processing={isDeletingDraft}
-          title="Delete this draft?"
+          title="Excluir este rascunho?"
         />
       ) : null}
 
       {activeModal === "delete-finished" ? (
         <ConfirmationDialog
           confirmDisabled={record.part11 && deleteReason.trim().length === 0}
-          confirmLabel="Schedule deletion"
+          confirmLabel="Agendar exclusão"
           description={[
-            `The envelope, ${record.status === "completed" ? "its signed PDF, its certificate" : "its certificate"} and its audit trail will be deleted for good in 14 days. Download links already sent to signers will stop working then.`,
+            `O envelope, ${record.status === "completed" ? "o PDF assinado, o certificado" : "o certificado"} e a trilha de auditoria serão excluídos para sempre em 14 dias. Os links de download já enviados aos signatários deixarão de funcionar nessa data.`,
             ...(isOwnEnvelope
               ? []
               : [
-                  "Its sender is emailed now, with a link to download what they need to keep.",
+                  "O remetente recebe agora um e-mail com um link para baixar o que precisar guardar.",
                 ]),
-            "Until then any administrator can cancel. The install's audit log records the request, and the deletion with the document's fingerprints.",
+            "Até lá, qualquer administrador pode cancelar. O registro de auditoria da instalação guarda o pedido e a exclusão, com as impressões digitais do documento.",
           ]}
           errorMessage={actionError}
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteFinished}
           processing={isDeletingFinished}
-          title="Schedule this envelope for deletion?"
+          title="Agendar a exclusão deste envelope?"
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? "Motivo (obrigatório)" : "Motivo (opcional)"}
             </span>
             <Textarea
               disabled={isDeletingFinished}
@@ -1199,7 +1198,7 @@ export function EnvelopeDetailShell({
               value={deleteReason}
             />
             <span className="text-xs leading-5 text-(--tertiary)">
-              Kept in the install&apos;s audit log.
+              Fica no registro de auditoria da instalação.
             </span>
           </label>
         </ConfirmationDialog>
@@ -1207,41 +1206,41 @@ export function EnvelopeDetailShell({
 
       {activeModal === "cancel-deletion" ? (
         <ConfirmationDialog
-          confirmLabel="Cancel deletion"
+          confirmLabel="Cancelar exclusão"
           description={[
-            "The envelope stays as it is and will not be deleted.",
+            "O envelope fica como está e não será excluído.",
             ...(isOwnEnvelope
               ? []
               : [
-                  "If its sender was told it would be deleted, they are told it will not.",
+                  "Se o remetente foi avisado da exclusão, ele será avisado de que ela não vai acontecer.",
                 ]),
           ]}
           errorMessage={actionError}
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmCancelDeletion}
           processing={isCancellingDeletion}
-          title="Cancel this deletion?"
+          title="Cancelar esta exclusão?"
         />
       ) : null}
 
       {activeModal === "void-envelope" ? (
         <ConfirmationDialog
-          confirmLabel="Void envelope"
+          confirmLabel="Anular envelope"
           description={[
-            "This will cancel the signing process.",
-            "Signers who were sent the envelope, including those who already signed, will be told it was voided.",
-            "This action cannot be undone.",
+            "Isto cancela o processo de assinatura.",
+            "Os signatários que receberam o envelope, inclusive os que já assinaram, serão avisados de que ele foi anulado.",
+            "Esta ação não pode ser desfeita.",
           ]}
           confirmDisabled={record.part11 && voidReason.trim().length === 0}
           errorMessage={actionError}
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmVoidEnvelope}
           processing={isVoidingEnvelope}
-          title="Void this envelope?"
+          title="Anular este envelope?"
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? "Motivo (obrigatório)" : "Motivo (opcional)"}
             </span>
             <Textarea
               disabled={isVoidingEnvelope}
@@ -1251,7 +1250,7 @@ export function EnvelopeDetailShell({
               value={voidReason}
             />
             <span className="text-xs leading-5 text-(--tertiary)">
-              Kept in the envelope&apos;s audit trail.
+              Fica na trilha de auditoria do envelope.
             </span>
           </label>
         </ConfirmationDialog>
@@ -1285,19 +1284,16 @@ function CopyDraftDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Copy to a new draft</DialogTitle>
+            <DialogTitle>Copiar para um novo rascunho</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  This starts a new draft with the same document, the same
-                  people and the same fields. Nothing that was filled in is
-                  copied.
+                  Isto cria um novo rascunho com o mesmo documento, as mesmas pessoas e os mesmos campos. Nada do que foi preenchido é copiado.
                 </p>
                 <p>
-                  Access codes are not copied: they are stored hashed, so they
-                  cannot be brought across. You can set new ones before sending.
+                  Códigos de acesso não são copiados: eles ficam guardados de forma irreversível (hash). Você pode definir novos antes de enviar.
                 </p>
-                <p>Nobody is emailed, and this envelope is left as it is.</p>
+                <p>Ninguém recebe e-mail, e este envelope continua como está.</p>
               </div>
             </DialogDescription>
           </DialogHeader>
@@ -1314,10 +1310,10 @@ function CopyDraftDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton loading={processing} onClick={onConfirm}>
-              {processing ? "Copying..." : "Copy to new draft"}
+              {processing ? "Copiando..." : "Copiar para novo rascunho"}
             </ShellButton>
           </div>
         </div>
@@ -1358,7 +1354,7 @@ function DeadlineDialog({
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
             <DialogTitle>
-              {expired ? "Set a new deadline" : "Change the deadline"}
+              {expired ? "Definir novo prazo" : "Alterar o prazo"}
             </DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
@@ -1369,7 +1365,7 @@ function DeadlineDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Signing deadline
+              Prazo para assinatura
             </span>
             <select
               autoFocus
@@ -1380,7 +1376,7 @@ function DeadlineDialog({
             >
               {ENVELOPE_DEADLINE_DAY_OPTIONS.map((option) => (
                 <option key={option} value={option}>
-                  {option} days from now
+                  {option} dias a partir de hoje
                 </option>
               ))}
             </select>
@@ -1398,10 +1394,10 @@ function DeadlineDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton loading={processing} onClick={() => onConfirm(days)}>
-              {processing ? "Saving..." : "Save deadline"}
+              {processing ? "Salvando..." : "Salvar prazo"}
             </ShellButton>
           </div>
         </div>
@@ -1448,13 +1444,11 @@ function RemindersDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Automatic reminders</DialogTitle>
+            <DialogTitle>Lembretes automáticos</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  A reminder goes to the signer whose turn it is when they have
-                  not heard from you for this long. Reminders stop once everyone
-                  has signed or the deadline passes.
+                  Um lembrete vai para o signatário da vez quando ele passa esse tempo sem notícias suas. Os lembretes param quando todos assinam ou o prazo termina.
                 </p>
               </div>
             </DialogDescription>
@@ -1462,7 +1456,7 @@ function RemindersDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Send a reminder
+              Enviar um lembrete
             </span>
             <select
               autoFocus
@@ -1498,13 +1492,13 @@ function RemindersDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton
               loading={processing}
               onClick={() => onConfirm(intervalDays)}
             >
-              {processing ? "Saving..." : "Save reminders"}
+              {processing ? "Salvando..." : "Salvar lembretes"}
             </ShellButton>
           </div>
         </div>
@@ -1545,13 +1539,11 @@ function CorrectSignerDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Correct this signer</DialogTitle>
+            <DialogTitle>Corrigir este signatário</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  The signing link already sent to this person will stop
-                  working. If it is their turn, a new invitation goes to the
-                  corrected address.
+                  O link de assinatura já enviado a esta pessoa deixará de funcionar. Se for a vez dela, um novo convite vai para o endereço corrigido.
                 </p>
               </div>
             </DialogDescription>
@@ -1559,7 +1551,7 @@ function CorrectSignerDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
+              Nome
             </span>
             <input
               autoFocus
@@ -1572,7 +1564,7 @@ function CorrectSignerDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
+              E-mail
             </span>
             <input
               className="field-input"
@@ -1595,13 +1587,13 @@ function CorrectSignerDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton
               loading={processing}
               onClick={() => onConfirm({ email: nextEmail, name: nextName })}
             >
-              {processing ? "Saving..." : "Save"}
+              {processing ? "Salvando..." : "Salvar"}
             </ShellButton>
           </div>
         </div>
@@ -1669,7 +1661,7 @@ function ConfirmationDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              Cancelar
             </ShellButton>
             <ShellButton
               disabled={confirmDisabled}

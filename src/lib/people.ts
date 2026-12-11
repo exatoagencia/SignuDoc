@@ -252,7 +252,7 @@ export async function setPersonRole(
     );
 
     if (actor?.role !== "admin") {
-      throw new PeopleError("Only an administrator can do this.", 403);
+      throw new PeopleError("Só um administrador pode fazer isto.", 403);
     }
 
     const target = await queryOne<PersonRow>(
@@ -262,7 +262,7 @@ export async function setPersonRole(
     );
 
     if (!target) {
-      throw new PeopleError("That account no longer exists.", 404);
+      throw new PeopleError("Essa conta não existe mais.", 404);
     }
 
     if (target.role === role) {
@@ -274,14 +274,14 @@ export async function setPersonRole(
     if (role === "admin") {
       if (!target.emailVerified) {
         throw new PeopleError(
-          "This person has not confirmed their email address yet. They can be made an administrator once they have.",
+          "Esta pessoa ainda não confirmou o endereço de e-mail. Ela pode se tornar administradora depois disso.",
           409,
         );
       }
 
       if (target.closing) {
         throw new PeopleError(
-          "This account is being closed, so it cannot become an administrator.",
+          "Esta conta está sendo encerrada, então não pode se tornar administradora.",
           409,
         );
       }
@@ -291,7 +291,7 @@ export async function setPersonRole(
 
       if (!keeperId) {
         throw new PeopleError(
-          "There has to be at least one administrator. Make someone else an administrator first.",
+          "É preciso haver pelo menos um administrador. Torne outra pessoa administradora primeiro.",
           409,
         );
       }

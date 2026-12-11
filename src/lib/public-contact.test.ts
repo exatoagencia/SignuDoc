@@ -224,7 +224,7 @@ test("submitPublicContactMessage returns 503 instead of throwing an unhandled co
           assert.equal(error.statusCode, 503);
           assert.equal(
             error.message,
-            "Contact form is temporarily unavailable.",
+            "O formulário de contato está temporariamente indisponível.",
           );
           return true;
         },
@@ -263,17 +263,17 @@ test("buildPublicSupportLink normalizes bare emails, display-name addresses, and
 test("legal page contact passages fall back cleanly to /contact when support email is unset", () => {
   const expected: Record<LegalContactPassage, string> = {
     privacy_rights:
-      "To request access, correction, deletion, or account closure, submit a request through the Contact page or use the in-app account-closure request flow when available.",
+      "To request access, correction, deletion, or account closure, submit a request through the Contato page or use the in-app account-closure request flow when available.",
     privacy_contact:
-      "Privacy questions, requests, and complaints may be sent through the Contact page.",
+      "Privacy questions, requests, and complaints may be sent through the Contato page.",
     terms_closure:
-      "Account-closure requests may be submitted through the settings page or through the Contact page.",
+      "Account-closure requests may be submitted through the settings page or through the Contato page.",
     terms_contact:
-      "Questions about these Terms may be sent through the Contact page.",
+      "Questions about these Terms may be sent through the Contato page.",
     accessibility_assistance:
-      "If you need help creating, sending, reviewing, or signing a document, reach out through the Contact page.",
+      "If you need help creating, sending, reviewing, or signing a document, reach out through the Contato page.",
     accessibility_feedback:
-      "Accessibility feedback helps us prioritize the right fixes. If you find a barrier, use the Contact page.",
+      "Accessibility feedback helps us prioritize the right fixes. If you find a barrier, use the Contato page.",
   };
 
   for (const passage of ALL_LEGAL_PASSAGES) {
@@ -304,15 +304,15 @@ test("legal page contact passages render the configured support address with a v
     privacy_rights:
       "To request access, correction, deletion, or account closure, email help@acme.com or use the in-app account-closure request flow when available.",
     privacy_contact:
-      "Privacy questions, requests, and complaints may be sent to help@acme.com or through the Contact page.",
+      "Privacy questions, requests, and complaints may be sent to help@acme.com or through the Contato page.",
     terms_closure:
       "Account-closure requests may be submitted through the settings page or by contacting help@acme.com.",
     terms_contact:
-      "Questions about these Terms may be sent to help@acme.com or through the Contact page.",
+      "Questions about these Terms may be sent to help@acme.com or through the Contato page.",
     accessibility_assistance:
       "If you need help creating, sending, reviewing, or signing a document, email help@acme.com.",
     accessibility_feedback:
-      "Accessibility feedback helps us prioritize the right fixes. If you find a barrier, email help@acme.com or use the Contact page.",
+      "Accessibility feedback helps us prioritize the right fixes. If you find a barrier, email help@acme.com or use the Contato page.",
   };
 
   for (const passage of ALL_LEGAL_PASSAGES) {

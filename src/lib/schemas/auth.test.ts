@@ -44,7 +44,7 @@ test("loginSchema preserves leading and trailing spaces in passwords while trimm
   );
 
   // Overlong passwords pass schema parsing so the login form can surface
-  // Better Auth's PASSWORD_TOO_LONG message instead of "Enter your password" (#57).
+  // Better Auth's PASSWORD_TOO_LONG message instead of "Digite sua senha" (#57).
   const overlong = `  ${"a".repeat(127)}  `;
 
   assert.equal(

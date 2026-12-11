@@ -113,7 +113,7 @@ test("a draft keeps half-finished choices, and sending waits until they can be a
     ...signatures,
     field(riley, "number", 0.2, { required: false }),
     field(riley, "dropdown", 0.25, { options: [] }),
-    field(casey, "radio", 0.3, { groupId, label: "Option 1" }),
+    field(casey, "radio", 0.3, { groupId, label: "Opção 1" }),
   ]);
 
   let reviewed = await review();
@@ -141,7 +141,7 @@ test("a draft keeps half-finished choices, and sending waits until they can be a
     ...signatures,
     field(riley, "number", 0.2, { required: false }),
     field(riley, "dropdown", 0.25, { options: ["Yes", "No", "Not sure"] }),
-    field(casey, "radio", 0.3, { groupId, label: "Option 1" }),
+    field(casey, "radio", 0.3, { groupId, label: "Opção 1" }),
   ]);
   reviewed = await review();
   assert.equal(reviewed?.canSend, false);
@@ -168,7 +168,7 @@ test("a draft keeps half-finished choices, and sending waits until they can be a
     reviewed?.signers.map((signer) => signer.fieldSummaries),
     [
       ["Signature", "Number", "Dropdown"],
-      ["Signature", "Radio group"],
+      ["Signature", "Grupo de opções"],
     ],
   );
 

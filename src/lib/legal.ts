@@ -3,18 +3,18 @@ export const PUBLIC_COPYRIGHT_YEAR = 2026;
 export const publicLegalLinks = [
   {
     href: "/terms",
-    longLabel: "Terms of Service",
-    shortLabel: "Terms",
+    longLabel: "Termos de Serviço",
+    shortLabel: "Termos",
   },
   {
     href: "/privacy",
-    longLabel: "Privacy Policy",
-    shortLabel: "Privacy",
+    longLabel: "Política de Privacidade",
+    shortLabel: "Privacidade",
   },
   {
     href: "/contact",
-    longLabel: "Contact",
-    shortLabel: "Contact",
+    longLabel: "Contato",
+    shortLabel: "Contato",
   },
 ] as const;
 
@@ -23,8 +23,8 @@ export const publicFooterLinks = [
   publicLegalLinks[1],
   {
     href: "/accessibility",
-    longLabel: "Accessibility Statement",
-    shortLabel: "Accessibility",
+    longLabel: "Declaração de Acessibilidade",
+    shortLabel: "Acessibilidade",
   },
   publicLegalLinks[2],
 ] as const;
@@ -51,7 +51,7 @@ export type LegalContactPassage =
 
 const CONTACT_PAGE_LINK: LegalInlinePart = {
   href: "/contact",
-  label: "Contact",
+  label: "Contato",
   type: "contact",
 };
 
